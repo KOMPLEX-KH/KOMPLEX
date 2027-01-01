@@ -92,8 +92,10 @@ jobs:
         if: steps.changed.outputs.build == 'true'
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           echo "139.99.173.64 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGEeAqjBBm1ZM0NoTKx9yZT1+uJRJQbPENqOREAu/jxo" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -o BatchMode=yes ubuntu@139.99.173.64 "${{ matrix.app }} ${{ github.sha }}"
+          printf '%s\n%s\n' "$GITHUB_ACTOR" "$REGISTRY_TOKEN" \
+            | ssh -i ~/.ssh/deploy_key -o BatchMode=yes ubuntu@139.99.173.64 "${{ matrix.app }} ${{ github.sha }}"
