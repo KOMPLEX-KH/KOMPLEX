@@ -1,4 +1,5 @@
-import type { createFeedCurriculumsService } from "@core-services/feed/curriculums";
+import api from "@/configs/axios";
+import { createFeedCurriculumsService } from "@core-services/feed/curriculums";
 
 // Lessons that ship with the app, built from apps/web/lessons by `node lessons/build.mjs`.
 // Set NEXT_PUBLIC_LESSONS_FROM=api to read them from the backend instead.
@@ -8,7 +9,16 @@ const read = async (file: string) => {
   return res.json();
 };
 
+const backend = createFeedCurriculumsService(api);
+
 export const builtInLessons = {
   getCurriculum: async () => ({ data: await read("curriculum") }),
-  getTopicComponent: async (topicId: string) => ({ data: { component: await read(`topics/${Number(topicId)}`) } }),
+  // Topics without a file here (grades 9 to 11) still come from the backend
+  getTopicComponent: async (topicId: string) => {
+    try {
+      return { data: { component: await read(`topics/${Number(topicId)}`) } };
+    } catch {
+      return backend.getTopicComponent(topicId);
+    }
+  },
 } as ReturnType<typeof createFeedCurriculumsService>;

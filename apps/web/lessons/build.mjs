@@ -67,9 +67,12 @@ const grades = plan.map((g) => ({
     }),
   })),
 }));
+// Grades 9 to 11 have no lessons of their own here yet. Their list is a copy of the backend's, and the app
+// asks the backend for each topic that has no file (src/services/lessons.ts).
+const others = JSON.parse(fs.readFileSync(path.join(here, "other-grades.json"), "utf8"));
 for (const id of Object.keys(names)) if (!used.has(+id)) fail(`topic ${id} (${names[id]}) is not in the curriculum`);
 
-const body = JSON.stringify(grades);
+const body = JSON.stringify([...grades, ...others]);
 write("curriculum.json", body);
 // The app keeps the curriculum in the browser; a new version makes it fetch again.
 fs.writeFileSync(path.join(here, "../src/constants/lessons.ts"), `// Written by lessons/build.mjs\nexport const LESSONS_VERSION = "${createHash("md5").update(body).digest("hex").slice(0, 8)}";\n`);
