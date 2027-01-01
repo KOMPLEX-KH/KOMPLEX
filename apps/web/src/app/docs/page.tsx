@@ -3,8 +3,8 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/common/Logo";
-import { Grade } from "@core-types/api-types/curriculum";
-import { feedCurriculumsService, meLastAccessedService } from "@/services";
+import { meLastAccessedService } from "@/services";
+import { useCurriculum } from "@/hooks/useCurriculum";
 import ContentError from "@/components/common/ContentError";
 import { useAuth } from "@/hooks/useAuth";
 import { AlertCircle, RefreshCw } from "lucide-react";
@@ -13,38 +13,9 @@ export default function Docs() {
     const router = useRouter();
     const { user, loading: authLoading } = useAuth();
     const hasRedirectedRef = useRef(false);
-    const [curriculum, setCurriculum] = useState<Grade[]>(() => {
-        if (typeof window !== "undefined") {
-            const stored = localStorage.getItem("curriculum");
-            return stored ? JSON.parse(stored) : [];
-        }
-        return [];
-    });
-    const [fetchError, setFetchError] = useState<string | null>(null);
+    const { curriculum, failed } = useCurriculum();
+    const fetchError = failed ? "មានបញ្ហា​ក្នុងការទាញយកមេរៀន សូមព្យាយាមម្តងទៀត។" : null;
     const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        const fetchCurriculum = async () => {
-            try {
-                const curriculumData = await feedCurriculumsService.getCurriculum();
-
-                if (!curriculumData || curriculumData.data.length === 0) {
-                    setFetchError("រកមិនឃើញទិន្នន័យមេរៀន");
-                    return;
-                }
-
-                setFetchError(null);
-                setCurriculum(curriculumData.data);
-                localStorage.setItem("curriculum", JSON.stringify(curriculumData.data));
-            } catch (error) {
-                setFetchError("មានបញ្ហា​ក្នុងការទាញយកមេរៀន សូមព្យាយាមម្តងទៀត។");
-            }
-        };
-
-        if (curriculum.length === 0) {
-            fetchCurriculum();
-        }
-    }, [curriculum.length]);
 
     const navigateToLastTopic = useCallback(async () => {
         try {

@@ -7,7 +7,6 @@ import {
   ChartBar,
   MessageSquare,
   Bot,
-  Video,
 } from "lucide-react";
 import { ThreeDBox } from "@/components/pages/docs/boxes/3DBox";
 import { GraphBox } from "@/components/pages/docs/boxes/GraphBox";
@@ -84,13 +83,7 @@ export default function AboutFeatures() {
   const features = [
     {
       media: (
-        <div className="bg-white dark:bg-zinc-900 rounded-3xl p-2 shadow-lg">
-          <img
-            src="/landing/lesson.png"
-            alt="lesson"
-            className="w-full h-full object-cover rounded-3xl"
-          />
-        </div>
+        <div role="img" aria-label="មេរៀន" className="shot shot-lessons rounded-3xl shadow-lg" />
       ),
       title: "មេរៀន",
       icon: BookOpen,
@@ -106,7 +99,7 @@ export default function AboutFeatures() {
       media: (
         <div className="w-full">
           <ThreeDBox
-            src="/adult_brain.glb"
+            src="/lessons/media/maths-adult_brain.glb"
             scale={20}
             target={[0, 0, 0]}
             canvasBackgroundColor="#A3A3C4"
@@ -178,38 +171,9 @@ export default function AboutFeatures() {
       isMediaFirst: true,
       mediaClassName: "",
     },
-    // {
-    //   media: (
-    //     <div className="bg-white rounded-3xl p-2 shadow-lg opacity-60">
-    //       <div className="w-full h-80 bg-gray-100 rounded-3xl flex items-center justify-center">
-    //         <img
-    //           src="/landing/exercises.png"
-    //           alt="exercises"
-    //           className="w-full h-full object-cover rounded-3xl"
-    //         />
-    //       </div>
-    //     </div>
-    //   ),
-    //   title: "លំហាត់អនុវត្តន៍រាល់ជំពូក",
-    //   icon: BookOpen,
-    //   listItems: [
-    //     "សាលល្បងសម្ថភាព",
-    //     "ទទួលបានរបាយការណ៏",
-    //     "ធ្វើតេស្តបានច្រើនដង",
-    //   ],
-    //   isMediaFirst: false,
-    // },
     {
       media: (
-        <div className="bg-white dark:bg-zinc-900 rounded-3xl p-2 shadow-lg">
-          <div className="w-full h-80 bg-zinc-100 dark:bg-zinc-800 rounded-3xl flex items-center justify-center">
-            <img
-              src="/landing/dara.png"
-              alt="dara"
-              className="w-full h-full object-cover rounded-3xl"
-            />
-          </div>
-        </div>
+        <div role="img" aria-label="តារា AI" className="shot shot-ai rounded-3xl shadow-lg" />
       ),
       title: (
         <div className="flex items-center">
@@ -228,15 +192,7 @@ export default function AboutFeatures() {
     },
     {
       media: (
-        <div className="bg-white dark:bg-zinc-900 rounded-3xl p-2 shadow-lg">
-          <div className="w-full h-80 bg-zinc-100 dark:bg-zinc-800 rounded-3xl flex items-center justify-center">
-            <img
-              src="/landing/forums.png"
-              alt="forum"
-              className="w-full h-full object-cover rounded-3xl"
-            />
-          </div>
-        </div>
+        <div role="img" aria-label="ការពិភាក្សា" className="shot shot-forums rounded-3xl shadow-lg" />
       ),
       title: "ការពិភាក្សា",
       icon: MessageSquare,
@@ -248,31 +204,9 @@ export default function AboutFeatures() {
       isMediaFirst: true,
       mediaLink: "/forums",
     },
-    {
-      media: (
-        <div className="bg-white dark:bg-zinc-900 rounded-3xl p-2 shadow-lg">
-          <div className="w-full h-80 bg-zinc-100 dark:bg-zinc-800 rounded-3xl flex items-center justify-center">
-            <img
-              src="/landing/videos.png"
-              alt="videos"
-              className="w-full h-full object-cover rounded-3xl"
-            />
-          </div>
-        </div>
-      ),
-      title: "វីដេអូ",
-      icon: Video,
-      listItems: [
-        "វីដេអូសិក្សាដោយអ្នកជំនាញ និងសិស្សដទៃទៀត",
-        "មានលំហាត់អនុវត្តន៍ភ្ជាប់នឹងវីដេអូ",
-        "ផ្ដល់មតិ និងពិភាក្សាទាក់ទងនឹងវីដេអូ",
-      ],
-      isMediaFirst: false,
-      mediaLink: "/videos",
-    },
   ];
   return (
-    <section className="py-20 px-5 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
+    <section className="py-20 px-5 text-zinc-900 dark:text-zinc-100">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}

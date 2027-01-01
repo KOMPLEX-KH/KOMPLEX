@@ -3,10 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { Grade } from '@core-types/api-types/curriculum';
 import { ICON_MAP } from '@/utils/icon';
 import SidebarSkeleton from './SidebarSkeleton';
-import { feedCurriculumsService } from '@/services';
+import { useCurriculum } from '@/hooks/useCurriculum';
 
 interface SidebarProps {
     currentGrade?: { id: number };
@@ -24,28 +23,8 @@ export default function Sidebar({
     const [expandedLessons, setExpandedLessons] = useState<Record<string, boolean>>({});
     const sidebarRef = useRef<HTMLDivElement>(null);
 
-    const [curriculum, setCurriculum] = useState<Grade[]>(
-        () => {
-            const stored = localStorage.getItem("curriculum");
-            return stored ? JSON.parse(stored) : [];
-        }
-    );
+    const { curriculum } = useCurriculum();
 
-    // Fallback fetch if curriculum is empty (shouldn't happen with layout.tsx)
-    useEffect(() => {
-        if (curriculum.length === 0) {
-            const fetchCurriculum = async () => {
-                try {
-                    const curriculumData = await feedCurriculumsService.getCurriculum();
-                    setCurriculum(curriculumData.data);
-                    localStorage.setItem('curriculum', JSON.stringify(curriculumData.data));
-                } catch (error) {
-                    console.error('Error fetching curriculum:', error);
-                }
-            };
-            fetchCurriculum();
-        }
-    }, [curriculum.length]);
     // Initialize expanded lessons based on current lesson
     useEffect(() => {
         if (!currentGrade || !currentSubject) return;

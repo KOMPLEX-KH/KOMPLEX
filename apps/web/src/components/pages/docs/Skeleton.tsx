@@ -5,7 +5,6 @@ import { TipBox } from "./boxes/TipBox";
 import { HintBox } from "./boxes/HintBox";
 import { WarningBox } from "./boxes/WarningBox";
 import { ExampleBox } from "./boxes/ExampleBox";
-import { ImageExplanationBox } from "./boxes/explanation-box/ImageExplanationBox";
 import { useTheme } from "@/hooks/useTheme";
 
 
@@ -32,13 +31,6 @@ export default function Skeleton() {
     const genericWarning = {
         title: "ព័ត៌មានបន្ថែម",
         content: "អ្នកអាចរកព័ត៌មានបន្ថែមបានពីឯកសារយោង ឬពីគ្រូបង្រៀនរបស់អ្នក។",
-    };
-
-    const genericImage = {
-        title: "រូបភាពឧទាហរណ៍",
-        src: "/angkor.jpg",
-        imageAlt: "រូបភាពឧទាហរណ៍",
-        explanation: "នេះជារូបភាពឧទាហរណ៍ដើម្បីបង្ហាញពីគំនិតសំខាន់ៗក្នុងមេរៀន។",
     };
 
     const genericExample = {
@@ -79,12 +71,6 @@ export default function Skeleton() {
                         steps={genericExample.steps}
                         answer={genericExample.answer}
                     />
-                    <ImageExplanationBox
-                        title={genericImage.title}
-                        src={genericImage.src}
-                        imageAlt={genericImage.imageAlt}
-                        explanation={genericImage.explanation}
-                    />
                     <WarningBox content={genericWarning.content} />
                 </div>
             </div>
@@ -93,7 +79,7 @@ export default function Skeleton() {
             <div className={`absolute inset-0 flex flex-col items-center justify-center ${isDark ? 'bg-zinc-900/10' : 'bg-white/10'} backdrop-blur-sm`}>
                 <div className="text-center space-y-4 p-8">
                     {/* Icon Skeleton */}
-                    <Logo variant={isDark ? 'light' : 'default'} isLoading={true} size="xl" isVertical={true} showBeta={false} />
+                    <Logo isLoading={true} size="xl" isVertical={true} showBeta={false} />
                 </div>
             </div>
         </div>

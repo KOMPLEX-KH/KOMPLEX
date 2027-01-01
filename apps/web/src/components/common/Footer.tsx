@@ -1,5 +1,6 @@
 import { Facebook } from "lucide-react"
 import Link from "next/link"
+import { Mark } from "./Logo"
 
 const FEATURES_LINKS = [
     { href: "/docs", text: "មេរៀន" },
@@ -11,7 +12,6 @@ const FEATURES_LINKS = [
 
 const ABOUT_LINKS = [
     { href: "#features", text: "មុខងារ" },
-    { href: "#founders", text: "ស្ថាបនិក" },
     // { href: "#", text: "រួមចំណែក" },
     // { href: "#", text: "ទាក់ទង" }
 ]
@@ -23,7 +23,7 @@ export default function Footer() {
                 <div className="grid grid-cols-2  lg:grid-cols-4 gap-10">
                     <div>
                         <h3 className="text-xl font-bold mb-5 text-indigo-600 flex items-center gap-2">
-                            <img src="/logo.png" alt="KOMPLEX" className="w-6 h-6" />
+                            <Mark className="w-8 h-8" />
                             KOMPLEX
                         </h3>
                         <p className="text-black dark:text-white leading-relaxed">
@@ -63,9 +63,6 @@ export default function Footer() {
 
                     <div>
                         <h3 className="text-xl font-bold mb-5 text-indigo-600">ស្វែងរក</h3>
-                        <p className="text-gray-900 dark:text-white leading-relaxed">
-
-                        </p>
                         <Link
                             href="https://www.facebook.com/profile.php?id=61579280685130"
                             className="flex items-center gap-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
@@ -76,8 +73,8 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="text-center pt-8 mt-10 border-t border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white">
-                    <p>&copy; 2025 KOMPLEX. បង្កើតឡើងសម្រាប់សិស្សខ្មែរ។</p>
+                <div className="text-center pt-8 mt-10 border-t border-gray-200 dark:border-zinc-800 text-gray-900 dark:text-white">
+                    <p>&copy; {new Date().getFullYear()} KOMPLEX. បង្កើតឡើងសម្រាប់សិស្សខ្មែរ។</p>
                 </div>
             </div>
         </footer>

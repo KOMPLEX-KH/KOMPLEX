@@ -1,0 +1,17 @@
+/* Khmer and Latin faces of the themes, served from public/fonts (SIL Open Font License). */
+@font-face{font-family:"Moul";font-weight:400;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/moul-khmer-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Moul";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/moul-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Koulen";font-weight:400;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/koulen-khmer-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Koulen";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/koulen-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Angkor";font-weight:400;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/angkor-khmer-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Angkor";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/angkor-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Khmer";font-weight:800;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/noto-serif-khmer-khmer-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Khmer";font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/noto-serif-khmer-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:400;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/kantumruy-pro-khmer-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/kantumruy-pro-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:500;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/kantumruy-pro-khmer-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/kantumruy-pro-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:600;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/kantumruy-pro-khmer-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/kantumruy-pro-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:700;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200B-200D,U+25CC;src:url(/fonts/kantumruy-pro-khmer-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Kantumruy Pro";font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200A,U+2010-206F,U+2190-2193,U+2212;src:url(/fonts/kantumruy-pro-latin-700-normal.woff2) format("woff2")}

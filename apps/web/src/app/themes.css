@@ -1,0 +1,701 @@
+/*
+  The five looks of KOMPLEX. <html data-theme="…"> picks one, .dark picks its night version.
+  Each look only sets the tokens below; the second half of the file feeds them to the
+  Tailwind colours the app already uses, so pages need no theme code of their own.
+*/
+
+/* Sbek glass: leather puppets in front of a lit screen */
+[data-theme="sbek"] {
+  --head: Moul,"Kantumruy Pro",serif;
+  --hw: 400;
+  --r: 24px;
+  --rs: 16px;
+  --rb: 99px;
+  --mark: #2a0c04;
+  --mark2: #1c0804;
+  --ok: #1f7a4d;
+  --bg: #ffb04a;
+  --ink: #2a0c04;
+  --mute: #6b3a20;
+  --hink: #2a0c04;
+  --pri: #2a0c04;
+  --pri2: #54200f;
+  --on: #ffdf9f;
+  --acc: #d8440c;
+  --solid: #fff9ee;
+  --card: #fff3dc;
+  --tip: #ffd98a8c;
+  --def: #2a0c04;
+  --defi: #ffe7bd;
+  --line: #2a0c0424;
+  --top: #fff4debf;
+  --gh: #fff7e8a8;
+  --ghi: #2a0c04;
+  --glass: linear-gradient(150deg,#fffaf0e6,#fff3dcc7 50%,#fff8ead9);
+  --sun: #b85a08;
+  --shadow: 0 14px 40px #6b1f0a2b;
+  --strip: none;
+  --art: url(/themes/sbek-light.svg);
+}
+[data-theme="sbek"].dark {
+  --mark: #ffb13d;
+  --ok: #2f9e68;
+  --bg: #1d0804;
+  --ink: #ffeed2;
+  --mute: #dcb48c;
+  --hink: #fff0d2;
+  --pri: #ffb13d;
+  --pri2: #ffc568;
+  --on: #240a03;
+  --acc: #ff8a2b;
+  --solid: #45200f;
+  --card: #34140a;
+  --tip: #ffb13d33;
+  --def: #ffb13d;
+  --defi: #240a03;
+  --line: #ffc27a30;
+  --top: #240c05c9;
+  --gh: #ffe7bd2e;
+  --ghi: #fff0d2;
+  --glass: linear-gradient(150deg,#5a2210a8,#2a0e06b8 50%,#45190bab);
+  --sun: #ffd27a;
+  --shadow: 0 18px 50px #0007;
+  --art: url(/themes/sbek-dark.svg);
+}
+
+/* Villa: yellow walls, green shutters */
+:root:not([data-theme]),
+[data-theme="villa"] {
+  --head: "Noto Serif Khmer","Kantumruy Pro",serif;
+  --hw: 800;
+  --r: 10px;
+  --rs: 8px;
+  --rb: 8px;
+  --mark: #1f6b54;
+  --mark2: #fffdf4;
+  --ok: #1f7a4d;
+  --bg: #fce9ae;
+  --ink: #143a2f;
+  --mute: #4f6a52;
+  --hink: #143a2f;
+  --pri: #1f6b54;
+  --pri2: #174f3e;
+  --on: #fffdf4;
+  --acc: #cf2f78;
+  --solid: #fff;
+  --card: #fffdf6;
+  --tip: #ffe08f;
+  --def: #1f6b54;
+  --defi: #fffdf4;
+  --line: #143a2f20;
+  --top: #fffdf6;
+  --gh: #fffdf4;
+  --ghi: #143a2f;
+  --sun: #a86a00;
+  --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath fill='%231f6b54' d='M0 0h32v16H0z'/%3E%3Cpath fill='%23fffdf4' d='M8 1q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7z'/%3E%3Cpath fill='%23f7bd35' d='M24 1q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7z'/%3E%3C/svg%3E");
+  --art: url(/themes/villa-light.svg);
+}
+[data-theme="villa"].dark {
+  --ok: #2f9e68;
+  --mark: #f7bd35;
+  --mark2: #143a2f;
+  --bg: #0f2a22;
+  --ink: #fbf0d2;
+  --mute: #a9c4b2;
+  --hink: #1b1302;
+  --pri: #f7bd35;
+  --pri2: #ffd060;
+  --on: #1f1a05;
+  --acc: #ff7db4;
+  --solid: #1b4034;
+  --card: #17392e;
+  --tip: #5a4a12;
+  --def: #f7bd35;
+  --defi: #1f1a05;
+  --line: #fbf0d222;
+  --top: #143329;
+  --gh: #143a2f;
+  --ghi: #fbf0d2;
+  --sun: #ffd060;
+  --art: url(/themes/villa-dark.svg);
+}
+
+/* Phsar Thmey: the art deco market */
+[data-theme="deco"] {
+  --head: Koulen,"Kantumruy Pro",sans-serif;
+  --hw: 400;
+  --r: 4px;
+  --rs: 4px;
+  --rb: 4px;
+  --mark: #0b5f69;
+  --mark2: #ee5233;
+  --ok: #1f7a4d;
+  --bg: #ffefc0;
+  --ink: #0a353d;
+  --mute: #45636a;
+  --hink: #fff;
+  --pri: #c93a1e;
+  --pri2: #a82d14;
+  --on: #fff;
+  --acc: #c93a1e;
+  --solid: #fff;
+  --card: #fffdf7;
+  --tip: #ffd978;
+  --def: #0b5f69;
+  --defi: #fff8e6;
+  --line: #0a353d22;
+  --top: #0b5f69;
+  --topink: #fff8e6;
+  --gh: #fff8e6;
+  --ghi: #0a353d;
+  --sun: #0b5f69;
+  --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath fill='%23ffe391' d='M0 0h48v12H0z'/%3E%3Cpath fill='%23ee5233' d='M0 12V9h6V6h6V3h6V0h12v3h6v3h6v3h6v3z'/%3E%3C/svg%3E");
+  --art: url(/themes/deco-light.svg);
+}
+[data-theme="deco"].dark {
+  --ok: #2f9e68;
+  --mark2: #ff7f5c;
+  --bg: #08232a;
+  --ink: #fbf1d7;
+  --mute: #a3c1c4;
+  --pri: #ffd05c;
+  --pri2: #ffdd85;
+  --on: #0a2b32;
+  --acc: #ff8160;
+  --solid: #123f48;
+  --card: #0f353d;
+  --tip: #5b4714;
+  --def: #ffd05c;
+  --defi: #0a2b32;
+  --line: #ffe39122;
+  --top: #0a2b32;
+  --sun: #6fd0d6;
+  --art: url(/themes/deco-dark.svg);
+}
+
+/* Angkor: stone, moss and lotus */
+[data-theme="angkor"] {
+  --head: Angkor,"Kantumruy Pro",serif;
+  --hw: 400;
+  --r: 14px;
+  --rs: 10px;
+  --rb: 10px;
+  --mark: #2f5a3c;
+  --mark2: #d9417e;
+  --ok: #1f7a4d;
+  --bg: #e6eae2;
+  --ink: #1f2b21;
+  --mute: #55655a;
+  --hink: #2b1d26;
+  --pri: #2f5a3c;
+  --pri2: #234630;
+  --on: #fff;
+  --acc: #cc2f6e;
+  --solid: #fff;
+  --card: #fbfcf9;
+  --tip: #fbdde6;
+  --def: #2f5a3c;
+  --defi: #f4f8f0;
+  --line: #1f2b211f;
+  --top: #fbfcf9;
+  --gh: #ffffffb8;
+  --ghi: #1f2b21;
+  --sun: #8a6212;
+  --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath fill='%232f5a3c' d='M0 0h28v12H0z'/%3E%3Cpath fill='%23cfe0cc' d='M14 11C6 9 5 4 14 1c9 3 8 8 0 10zM0 11C6 9 6 4 0 1zM28 11c-6-2-6-7 0-10z'/%3E%3Cpath fill='%232f5a3c' d='M14 9c-3-1-3-4 0-5.500 3 1.500 3 4.500 0 5.500z'/%3E%3C/svg%3E");
+  --art: url(/themes/angkor-light.svg);
+}
+[data-theme="angkor"].dark {
+  --ok: #2f9e68;
+  --mark: #9fd0a9;
+  --mark2: #ff8fb6;
+  --bg: #101814;
+  --ink: #e9efe6;
+  --mute: #a3b5a7;
+  --hink: #f3f5ea;
+  --pri: #9fd0a9;
+  --pri2: #b9e0c1;
+  --on: #102016;
+  --acc: #ff8fb6;
+  --solid: #22302a;
+  --card: #1a2620;
+  --tip: #4a2435;
+  --def: #264a35;
+  --defi: #eef6ea;
+  --line: #e9efe61f;
+  --top: #16211b;
+  --gh: #ffffff2b;
+  --ghi: #f3f5ea;
+  --sun: #f2cf7a;
+  --art: url(/themes/angkor-dark.svg);
+}
+
+/* Hol: silk dyed in the thread */
+[data-theme="silk"] {
+  --hw: 700;
+  --head: "Kantumruy Pro",sans-serif;
+  --r: 18px;
+  --rs: 12px;
+  --rb: 12px;
+  --mark: #7a1450;
+  --mark2: #ffc44d;
+  --ok: #1f7a4d;
+  --bg: #f6eaf0;
+  --ink: #33081f;
+  --mute: #74485f;
+  --hink: #33081f;
+  --pri: #7a1450;
+  --pri2: #5d0d40;
+  --on: #fff;
+  --acc: #0f6464;
+  --solid: #fff;
+  --card: #fffbfd;
+  --tip: #ffe6ab;
+  --def: #5d0d40;
+  --defi: #ffe9c2;
+  --line: #33081f1c;
+  --top: #fffbfd;
+  --gh: #fff;
+  --ghi: #33081f;
+  --sun: #a5650a;
+  --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath fill='%237a1450' d='M0 0h28v14H0z'/%3E%3Cpath fill='%23ffc44d' d='M14 1l8 6-8 6-8-6zM0 1l4 6-4 6zM28 1l-4 6 4 6z'/%3E%3Cpath fill='%235d0d40' d='M14 4l4 3-4 3-4-3z'/%3E%3C/svg%3E");
+  --art: url(/themes/silk-light.webp);
+}
+[data-theme="silk"].dark {
+  --ok: #2f9e68;
+  --mark: #f0b23a;
+  --mark2: #3b0a2c;
+  --bg: #1e0716;
+  --ink: #fdebf3;
+  --mute: #d0a3bb;
+  --hink: #fdebf3;
+  --pri: #f7bf4f;
+  --pri2: #ffd27a;
+  --on: #33081f;
+  --acc: #5fd0c4;
+  --solid: #3f1530;
+  --card: #331026;
+  --tip: #5a3f10;
+  --def: #f7bf4f;
+  --defi: #33081f;
+  --line: #fdebf31f;
+  --top: #2a0c1f;
+  --gh: #ffffff24;
+  --ghi: #fdebf3;
+  --sun: #f7bf4f;
+  --art: url(/themes/silk-dark.webp);
+}
+
+/* ---------- tokens → Tailwind ---------- */
+:root {
+  --color-white: var(--solid);
+  --color-black: var(--ink);
+  --radius-3xl: var(--r);
+  --radius-2xl: var(--r);
+  --radius-xl: var(--rs);
+  --radius-lg: calc(var(--rs) * 0.8);
+  --font-sans: "Kantumruy Pro", "Noto Sans Khmer", "Segoe UI", sans-serif;
+}
+html:not(.dark) {
+  --color-indigo-50: color-mix(in oklab, var(--pri) 7%, var(--card));
+  --color-indigo-100: color-mix(in oklab, var(--pri) 14%, var(--card));
+  --color-indigo-200: color-mix(in oklab, var(--pri) 26%, var(--card));
+  --color-indigo-300: color-mix(in oklab, var(--pri) 42%, var(--card));
+  --color-indigo-400: color-mix(in oklab, var(--pri) 65%, var(--card));
+  --color-indigo-500: color-mix(in oklab, var(--pri) 95%, var(--card));
+  --color-indigo-600: var(--pri);
+  --color-indigo-700: var(--pri2);
+  --color-indigo-800: color-mix(in oklab, var(--pri2) 72%, var(--ink));
+  --color-indigo-900: color-mix(in oklab, var(--pri2) 50%, var(--ink));
+  --color-indigo-950: var(--ink);
+  --color-blue-50: color-mix(in oklab, var(--acc) 7%, var(--card));
+  --color-blue-100: color-mix(in oklab, var(--acc) 14%, var(--card));
+  --color-blue-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-blue-300: color-mix(in oklab, var(--acc) 42%, var(--card));
+  --color-blue-400: color-mix(in oklab, var(--acc) 65%, var(--card));
+  --color-blue-500: color-mix(in oklab, var(--acc) 95%, var(--card));
+  --color-blue-600: var(--acc);
+  --color-blue-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-blue-800: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 72%, var(--ink));
+  --color-blue-900: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 50%, var(--ink));
+  --color-blue-950: var(--ink);
+  --color-purple-50: color-mix(in oklab, var(--acc) 7%, var(--card));
+  --color-purple-100: color-mix(in oklab, var(--acc) 14%, var(--card));
+  --color-purple-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-purple-300: color-mix(in oklab, var(--acc) 42%, var(--card));
+  --color-purple-400: color-mix(in oklab, var(--acc) 65%, var(--card));
+  --color-purple-500: color-mix(in oklab, var(--acc) 95%, var(--card));
+  --color-purple-600: var(--acc);
+  --color-purple-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-purple-800: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 72%, var(--ink));
+  --color-purple-900: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 50%, var(--ink));
+  --color-purple-950: var(--ink);
+  --color-violet-50: color-mix(in oklab, var(--acc) 7%, var(--card));
+  --color-violet-100: color-mix(in oklab, var(--acc) 14%, var(--card));
+  --color-violet-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-violet-300: color-mix(in oklab, var(--acc) 42%, var(--card));
+  --color-violet-400: color-mix(in oklab, var(--acc) 65%, var(--card));
+  --color-violet-500: color-mix(in oklab, var(--acc) 95%, var(--card));
+  --color-violet-600: var(--acc);
+  --color-violet-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-violet-800: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 72%, var(--ink));
+  --color-violet-900: color-mix(in oklab, color-mix(in oklab, var(--acc) 82%, var(--ink)) 50%, var(--ink));
+  --color-violet-950: var(--ink);
+  --color-orange-50: color-mix(in oklab, var(--sun) 7%, var(--card));
+  --color-orange-100: color-mix(in oklab, var(--sun) 14%, var(--card));
+  --color-orange-200: color-mix(in oklab, var(--sun) 26%, var(--card));
+  --color-orange-300: color-mix(in oklab, var(--sun) 42%, var(--card));
+  --color-orange-400: color-mix(in oklab, var(--sun) 65%, var(--card));
+  --color-orange-500: color-mix(in oklab, var(--sun) 95%, var(--card));
+  --color-orange-600: var(--sun);
+  --color-orange-700: color-mix(in oklab, var(--sun) 82%, var(--ink));
+  --color-orange-800: color-mix(in oklab, color-mix(in oklab, var(--sun) 82%, var(--ink)) 72%, var(--ink));
+  --color-orange-900: color-mix(in oklab, color-mix(in oklab, var(--sun) 82%, var(--ink)) 50%, var(--ink));
+  --color-orange-950: var(--ink);
+  --color-gray-50: color-mix(in oklab, var(--ink) 3%, var(--card));
+  --color-gray-100: color-mix(in oklab, var(--ink) 6%, var(--card));
+  --color-gray-200: color-mix(in oklab, var(--ink) 13%, var(--card));
+  --color-gray-300: color-mix(in oklab, var(--ink) 24%, var(--card));
+  --color-gray-400: color-mix(in oklab, var(--mute) 80%, var(--card));
+  --color-gray-500: var(--mute);
+  --color-gray-600: color-mix(in oklab, var(--mute) 82%, var(--ink));
+  --color-gray-700: color-mix(in oklab, var(--ink) 82%, var(--mute));
+  --color-gray-800: var(--ink);
+  --color-gray-900: var(--ink);
+  --color-gray-950: var(--ink);
+  --color-zinc-50: color-mix(in oklab, var(--ink) 3%, var(--card));
+  --color-zinc-100: color-mix(in oklab, var(--ink) 6%, var(--card));
+  --color-zinc-200: color-mix(in oklab, var(--ink) 13%, var(--card));
+  --color-zinc-300: color-mix(in oklab, var(--ink) 24%, var(--card));
+  --color-zinc-400: color-mix(in oklab, var(--mute) 80%, var(--card));
+  --color-zinc-500: var(--mute);
+  --color-zinc-600: color-mix(in oklab, var(--mute) 82%, var(--ink));
+  --color-zinc-700: color-mix(in oklab, var(--ink) 82%, var(--mute));
+  --color-zinc-800: var(--ink);
+  --color-zinc-900: var(--ink);
+  --color-zinc-950: var(--ink);
+}
+/* In the dark the app uses zinc for what it meant to be dark and leaves gray for parts nobody
+   restyled, so gray runs the other way round here and those parts stay readable. */
+html.dark {
+  --color-white: var(--ink);
+  --color-indigo-50: color-mix(in oklab, var(--pri) 9%, var(--card));
+  --color-indigo-100: color-mix(in oklab, var(--pri) 15%, var(--card));
+  --color-indigo-200: color-mix(in oklab, var(--pri) 26%, var(--card));
+  --color-indigo-300: color-mix(in oklab, var(--pri) 40%, var(--card));
+  --color-indigo-400: var(--pri);
+  --color-indigo-500: var(--pri);
+  --color-indigo-600: var(--pri);
+  --color-indigo-700: var(--pri2);
+  --color-indigo-800: color-mix(in oklab, var(--pri) 38%, var(--card));
+  --color-indigo-900: color-mix(in oklab, var(--pri) 20%, var(--card));
+  --color-indigo-950: color-mix(in oklab, var(--pri) 11%, var(--card));
+  --color-blue-50: color-mix(in oklab, var(--acc) 9%, var(--card));
+  --color-blue-100: color-mix(in oklab, var(--acc) 15%, var(--card));
+  --color-blue-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-blue-300: color-mix(in oklab, var(--acc) 40%, var(--card));
+  --color-blue-400: var(--acc);
+  --color-blue-500: var(--acc);
+  --color-blue-600: var(--acc);
+  --color-blue-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-blue-800: color-mix(in oklab, var(--acc) 38%, var(--card));
+  --color-blue-900: color-mix(in oklab, var(--acc) 20%, var(--card));
+  --color-blue-950: color-mix(in oklab, var(--acc) 11%, var(--card));
+  --color-purple-50: color-mix(in oklab, var(--acc) 9%, var(--card));
+  --color-purple-100: color-mix(in oklab, var(--acc) 15%, var(--card));
+  --color-purple-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-purple-300: color-mix(in oklab, var(--acc) 40%, var(--card));
+  --color-purple-400: var(--acc);
+  --color-purple-500: var(--acc);
+  --color-purple-600: var(--acc);
+  --color-purple-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-purple-800: color-mix(in oklab, var(--acc) 38%, var(--card));
+  --color-purple-900: color-mix(in oklab, var(--acc) 20%, var(--card));
+  --color-purple-950: color-mix(in oklab, var(--acc) 11%, var(--card));
+  --color-violet-50: color-mix(in oklab, var(--acc) 9%, var(--card));
+  --color-violet-100: color-mix(in oklab, var(--acc) 15%, var(--card));
+  --color-violet-200: color-mix(in oklab, var(--acc) 26%, var(--card));
+  --color-violet-300: color-mix(in oklab, var(--acc) 40%, var(--card));
+  --color-violet-400: var(--acc);
+  --color-violet-500: var(--acc);
+  --color-violet-600: var(--acc);
+  --color-violet-700: color-mix(in oklab, var(--acc) 82%, var(--ink));
+  --color-violet-800: color-mix(in oklab, var(--acc) 38%, var(--card));
+  --color-violet-900: color-mix(in oklab, var(--acc) 20%, var(--card));
+  --color-violet-950: color-mix(in oklab, var(--acc) 11%, var(--card));
+  --color-orange-50: color-mix(in oklab, var(--sun) 9%, var(--card));
+  --color-orange-100: color-mix(in oklab, var(--sun) 15%, var(--card));
+  --color-orange-200: color-mix(in oklab, var(--sun) 26%, var(--card));
+  --color-orange-300: color-mix(in oklab, var(--sun) 40%, var(--card));
+  --color-orange-400: var(--sun);
+  --color-orange-500: var(--sun);
+  --color-orange-600: var(--sun);
+  --color-orange-700: color-mix(in oklab, var(--sun) 82%, var(--ink));
+  --color-orange-800: color-mix(in oklab, var(--sun) 38%, var(--card));
+  --color-orange-900: color-mix(in oklab, var(--sun) 20%, var(--card));
+  --color-orange-950: color-mix(in oklab, var(--sun) 11%, var(--card));
+  --color-gray-50: color-mix(in oklab, var(--ink) 5%, var(--card));
+  --color-gray-100: color-mix(in oklab, var(--ink) 8%, var(--card));
+  --color-gray-200: color-mix(in oklab, var(--ink) 14%, var(--card));
+  --color-gray-300: color-mix(in oklab, var(--ink) 22%, var(--card));
+  --color-gray-400: color-mix(in oklab, var(--mute) 80%, var(--card));
+  --color-gray-500: var(--mute);
+  --color-gray-600: var(--mute);
+  --color-gray-700: color-mix(in oklab, var(--ink) 84%, var(--mute));
+  --color-gray-800: var(--ink);
+  --color-gray-900: var(--ink);
+  --color-gray-950: var(--ink);
+  --color-zinc-950: color-mix(in oklab, var(--bg) 80%, #000);
+  --color-zinc-900: var(--card);
+  --color-zinc-800: color-mix(in oklab, var(--ink) 8%, var(--card));
+  --color-zinc-700: color-mix(in oklab, var(--ink) 18%, var(--card));
+  --color-zinc-600: color-mix(in oklab, var(--ink) 28%, var(--card));
+  --color-zinc-500: color-mix(in oklab, var(--mute) 80%, var(--card));
+  --color-zinc-400: var(--mute);
+  --color-zinc-300: color-mix(in oklab, var(--ink) 80%, var(--mute));
+  --color-zinc-200: var(--ink);
+  --color-zinc-100: var(--ink);
+  --color-zinc-50: var(--ink);
+}
+
+/* ---------- page ---------- */
+html { background-color: var(--bg); color-scheme: light; }
+html.dark { color-scheme: dark; }
+html body { background-color: transparent !important; color: var(--ink); font-family: var(--font-sans); }
+html .min-h-screen:is(.bg-gray-50, .bg-bg, .bg-zinc-50, .bg-gray-100) { background-color: var(--bg); }
+h1, h2 { font-family: var(--head); font-weight: var(--hw); font-synthesis: none; letter-spacing: 0; line-height: 1.6; }
+.prose h1, .prose h2 { font-weight: var(--hw); }
+:is(.katex, code, pre, .katex *) { letter-spacing: normal; }
+::selection { background: var(--pri); color: var(--on); }
+:focus-visible { outline-color: var(--pri); }
+
+/* text on the main colour */
+html.dark :is(
+  :is(.bg-indigo-400, .bg-indigo-500, .bg-indigo-600, .bg-blue-500, .bg-blue-600):not([class*="dark:bg-"]),
+  .dark\:bg-indigo-400, .dark\:bg-indigo-500, .dark\:bg-indigo-600,
+  .hover\:bg-indigo-600:hover:not([class*="dark:hover:bg-"]), .dark\:hover\:bg-indigo-600:hover, .dark\:hover\:bg-indigo-500:hover
+) { --color-white: var(--on); --color-black: var(--on); --color-zinc-100: var(--on); --color-zinc-300: var(--on); --color-zinc-400: var(--on); --color-blue-100: var(--on); --color-indigo-100: var(--on); }
+html:not(.dark) :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700) { --color-white: var(--on); }
+
+/* parts that only had a light style */
+html.dark :is(.bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95):not([class*="dark:bg-"]):not(:hover) { background-color: var(--card); }
+html.dark :is(.bg-zinc-50, .bg-zinc-100, .bg-zinc-200):not([class*="dark:bg-"]) { background-color: var(--color-gray-100); }
+html.dark :is(.border-zinc-100, .border-zinc-200, .border-zinc-300):not([class*="dark:border-"]) { border-color: var(--color-gray-200); }
+html.dark :is(.text-zinc-700, .text-zinc-800, .text-zinc-900, .text-black):not([class*="dark:text-"]) { color: var(--ink); }
+html.dark :is(.text-indigo-700, .text-indigo-800, .text-indigo-900, .text-blue-700):not([class*="dark:text-"]),
+html.dark :is(.dark\:text-indigo-300, .hover\:text-indigo-800:hover, .dark\:hover\:text-indigo-800:hover) { color: var(--pri2); }
+
+/* buttons take the corner of the look; round things without side padding stay round */
+:is(a, button, input, label).rounded-full:is([class*="px-"], [class*="w-full"]) { border-radius: var(--rb); }
+
+/* ---------- header ---------- */
+.site-top { background: var(--top) !important; border-color: var(--line) !important; }
+.site-top::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 8px; background: var(--strip) 0 0 / auto 100%; pointer-events: none; }
+html[data-theme="deco"]:not(.dark) .site-top > div > :is(a, .site-nav) :is(.wordmark span, .theme-button, .account-button) { color: #fff8e6; }
+html[data-theme="deco"]:not(.dark) .site-nav > a { color: #fff8e6; border-color: transparent; background-color: transparent; }
+html[data-theme="deco"]:not(.dark) .site-nav > a:hover { background-color: #ffffff1f; }
+html[data-theme="deco"]:not(.dark) .site-nav > a:is([aria-current], [href="/ai"]) { background-color: #ffe391; color: #0a353d; }
+html[data-theme="deco"]:not(.dark) .site-top .beta { color: #ffe391; border-color: #ffe391; background: #ffffff14; }
+
+/* ---------- logo ---------- */
+.mark svg { display: none; width: 100%; height: 100%; }
+html[data-theme="sbek"] .mark .sbek, html[data-theme="villa"] .mark .villa, html[data-theme="deco"] .mark .deco,
+html[data-theme="angkor"] .mark .angkor, html[data-theme="silk"] .mark .silk, html:not([data-theme]) .mark .villa { display: block; }
+html[data-theme="deco"] .site-top .mark { --mark: #ffe391; --mark2: #ff7f5c; }
+
+/* ---------- badge: the shape a look puts behind an icon ---------- */
+.badge { background: var(--def); color: var(--defi); display: grid; place-items: center; width: 80px; height: 80px; }
+html[data-theme="sbek"] .badge { --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Ccircle cx='50' cy='50' r='43'/%3E%3Ccircle cx='92' cy='50' r='8'/%3E%3Ccircle cx='88.8' cy='66' r='8'/%3E%3Ccircle cx='79.7' cy='79.7' r='8'/%3E%3Ccircle cx='66' cy='88.8' r='8'/%3E%3Ccircle cx='50' cy='92' r='8'/%3E%3Ccircle cx='34' cy='88.8' r='8'/%3E%3Ccircle cx='20.3' cy='79.7' r='8'/%3E%3Ccircle cx='11.2' cy='66' r='8'/%3E%3Ccircle cx='8' cy='50' r='8'/%3E%3Ccircle cx='11.2' cy='34' r='8'/%3E%3Ccircle cx='20.3' cy='20.3' r='8'/%3E%3Ccircle cx='34' cy='11.2' r='8'/%3E%3Ccircle cx='50' cy='8' r='8'/%3E%3Ccircle cx='66' cy='11.2' r='8'/%3E%3Ccircle cx='79.7' cy='20.3' r='8'/%3E%3Ccircle cx='88.8' cy='34' r='8'/%3E%3C/g%3E%3C/svg%3E"); mask: var(--b) center / 100% no-repeat; }
+html[data-theme="villa"] .badge { border-radius: 99px 99px 5px 5px; height: 88px; width: 72px; padding-top: 8px; }
+html[data-theme="deco"] .badge { clip-path: polygon(25% 0,75% 0,75% 12%,88% 12%,88% 25%,100% 25%,100% 75%,88% 75%,88% 88%,75% 88%,75% 100%,25% 100%,25% 88%,12% 88%,12% 75%,0 75%,0 25%,12% 25%,12% 12%,25% 12%); }
+html[data-theme="angkor"] .badge { --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0c8 12 46 26 46 62 0 26-20 38-46 38S4 88 4 62C4 26 42 12 50 0z'/%3E%3C/svg%3E"); mask: var(--b) center / 100% 100% no-repeat; height: 86px; padding-top: 14px; }
+html[data-theme="silk"] .badge { clip-path: polygon(50% 0,60% 10%,56% 10%,78% 28%,74% 28%,100% 50%,74% 72%,78% 72%,56% 90%,60% 90%,50% 100%,40% 90%,44% 90%,22% 72%,26% 72%,0 50%,26% 28%,22% 28%,44% 10%,40% 10%); width: 92px; height: 92px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: max(540px, min(50vw, calc(100vh - 56px))); margin-top: 56px; color: var(--hink); background: var(--bg); }
+.hero-art { position: absolute; inset: 0; background: var(--art) right bottom / cover no-repeat; }
+.hero-text { position: relative; width: min(1280px, 100%); margin: auto; padding: 56px 24px; }
+.hero-text > * { max-width: 46%; }
+.hero h1 { font-size: clamp(36px, 4.2vw, 62px); line-height: 1.5; }
+html[data-theme="deco"] .hero h1 { font-size: clamp(48px, 6vw, 88px); line-height: 1.3; padding-bottom: 0.18em; }
+html[data-theme="sbek"] .hero h1 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.85; }
+.hero p { margin: 14px 0 28px; font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; }
+.hero-go { background: var(--pri); color: var(--on); }
+.hero-go:hover { background: var(--pri2); }
+.hero-more { background: var(--gh); color: var(--ghi); }
+.hero-more:hover { background: var(--gh2, var(--gh)); }
+html[data-theme="silk"] .hero-art { left: 46%; clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%); background: repeating-linear-gradient(100deg, #0000 0 60px, #0005 110px, #fff2 150px, #0000 200px) 0 0 / 420px 100%, var(--art) 0 0 / 240px; }
+html[data-theme="silk"] .hero-art::after { content: ""; position: absolute; inset: 0; clip-path: polygon(13% 0, 16.5% 0, 3.5% 100%, 0 100%); background: #e9a92f; }
+@media (max-width: 860px) {
+  .hero { flex-direction: column-reverse; min-height: 0; color: var(--ink); --ghi: var(--ink); --gh: color-mix(in oklab, var(--ink) 9%, transparent); --gh2: color-mix(in oklab, var(--ink) 16%, transparent); }
+  .hero-art, html[data-theme="silk"] .hero-art { position: relative; inset: 0; width: 100%; height: min(42vh, 320px); clip-path: none; }
+  html[data-theme="silk"] .hero-art::after { inset: auto 0 0; height: 10px; clip-path: none; }
+  .hero-text { padding: 30px 20px 36px; }
+  .hero-text > * { max-width: none; }
+  html[data-theme] .hero h1 { font-size: clamp(34px, 9vw, 60px); }
+  html[data-theme="deco"] .hero h1 { font-size: clamp(46px, 13vw, 76px); }
+}
+
+/* ---------- Sbek: one still picture behind the page, glass in front ---------- */
+html[data-theme="sbek"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/themes/sbek-page-light.svg) center / cover; }
+html[data-theme="sbek"].dark body::before { background-image: url(/themes/sbek-page-dark.svg); }
+html[data-theme="sbek"] .min-h-screen:is(.bg-gray-50, .bg-bg, .bg-zinc-50, .bg-gray-100),
+html[data-theme="sbek"] .min-h-screen > section:not(.hero) { background: transparent; }
+html[data-theme="sbek"] {
+  --edge: inset 1.5px 1.5px 1px -0.5px #ffffffe6, inset -1px -1px 1px -0.5px #ffffff8c, inset 0 0 0 1px #ffffff2e;
+}
+html[data-theme="sbek"].dark {
+  --edge: inset 1.5px 1.5px 1px -0.5px #ffdca0a8, inset -1px -1px 1px -0.5px #ffdca066, inset 0 0 0 1px #ffb05a1f;
+}
+html[data-theme="sbek"] .site-top { backdrop-filter: blur(22px) saturate(1.5); }
+html[data-theme="sbek"] :is(.rounded-3xl, .rounded-2xl, .glass):is(.bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) {
+  background: var(--glass); border-color: transparent; box-shadow: var(--edge), var(--shadow); backdrop-filter: blur(20px) saturate(1.4);
+}
+@media (min-width: 1024px) {
+  html.dark .lg\:bg-white:not([class*="dark:lg:bg-"]) { background-color: var(--card); }
+  html[data-theme="sbek"] .lg\:bg-white {
+  background: var(--glass); border-color: transparent; box-shadow: var(--edge), var(--shadow); backdrop-filter: blur(20px) saturate(1.4);
+}
+}
+/* glass on glass: only a lighter pane, blurred once */
+html[data-theme="sbek"] :is(.rounded-3xl, .rounded-2xl, .glass):is(.bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) :is(.rounded-3xl, .rounded-2xl):is(.bg-white, .bg-white\/80, .bg-white\/90, .bg-white\/95) {
+  background: color-mix(in oklab, var(--solid) 55%, transparent); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: none;
+}
+/* what floats over the page stays easy to read */
+html[data-theme="sbek"] :is([role="menu"], [role="dialog"] .rounded-3xl.shadow-xl, .theme-panel) { background: color-mix(in oklab, var(--card) 93%, transparent) !important; }
+
+/* ---------- picker ---------- */
+.look-picture { background: right bottom / 150% auto no-repeat; }
+.look-picture[data-look="villa"] { background-image: url(/themes/villa-light.svg); }
+.look-picture[data-look="sbek"] { background-image: url(/themes/sbek-light.svg); }
+.look-picture[data-look="deco"] { background-image: url(/themes/deco-light.svg); }
+.look-picture[data-look="angkor"] { background-image: url(/themes/angkor-light.svg); }
+.look-picture[data-look="silk"] { background-image: url(/themes/silk-light.webp); }
+.look-picture[data-look="silk"] { background-size: 40px; background-repeat: repeat; }
+
+/* the ochre wall stays at night, so its buttons turn dark */
+html[data-theme="villa"].dark .hero-go { background: #143a2f; color: #ffe08f; }
+html[data-theme="villa"].dark .hero-more { background: #fff3cf; color: #143a2f; }
+@media (max-width: 860px) {
+  html[data-theme="villa"].dark .hero-go { background: var(--pri); color: var(--on); }
+  html[data-theme="villa"].dark .hero-more { background: var(--gh); color: var(--ghi); }
+}
+
+/* the same ground as the page, for strips that hide what scrolls under them */
+.page-ground { background: var(--bg); }
+html[data-theme="sbek"] .page-ground { background: color-mix(in oklab, var(--bg) 70%, transparent); backdrop-filter: blur(20px); }
+
+/* long formulas scroll inside their own line */
+div:has(> .katex-display) { max-width: 100%; min-width: 0; }
+.katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+/* day-only colours inside lessons, at night: the same hue, turned down behind and up in front */
+html.dark .bg-red-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-red-500) 11%, var(--card)); }
+html.dark :is(.bg-red-100, .bg-red-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-red-500) 20%, var(--card)); }
+html.dark :is(.border-red-100, .border-red-200, .border-red-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-red-500) 42%, var(--card)); }
+html.dark :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-red-500) 55%, var(--ink)); }
+html.dark :is(.from-red-50, .from-red-100) { --tw-gradient-from: color-mix(in oklab, var(--color-red-500) 15%, var(--card)); }
+html.dark :is(.to-red-50, .to-red-100) { --tw-gradient-to: color-mix(in oklab, var(--color-red-500) 15%, var(--card)); }
+html.dark .bg-green-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-green-500) 11%, var(--card)); }
+html.dark :is(.bg-green-100, .bg-green-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-green-500) 20%, var(--card)); }
+html.dark :is(.border-green-100, .border-green-200, .border-green-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-green-500) 42%, var(--card)); }
+html.dark :is(.text-green-600, .text-green-700, .text-green-800, .text-green-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-green-500) 55%, var(--ink)); }
+html.dark :is(.from-green-50, .from-green-100) { --tw-gradient-from: color-mix(in oklab, var(--color-green-500) 15%, var(--card)); }
+html.dark :is(.to-green-50, .to-green-100) { --tw-gradient-to: color-mix(in oklab, var(--color-green-500) 15%, var(--card)); }
+html.dark .bg-yellow-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-yellow-500) 11%, var(--card)); }
+html.dark :is(.bg-yellow-100, .bg-yellow-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-yellow-500) 20%, var(--card)); }
+html.dark :is(.border-yellow-100, .border-yellow-200, .border-yellow-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-yellow-500) 42%, var(--card)); }
+html.dark :is(.text-yellow-600, .text-yellow-700, .text-yellow-800, .text-yellow-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-yellow-500) 55%, var(--ink)); }
+html.dark :is(.from-yellow-50, .from-yellow-100) { --tw-gradient-from: color-mix(in oklab, var(--color-yellow-500) 15%, var(--card)); }
+html.dark :is(.to-yellow-50, .to-yellow-100) { --tw-gradient-to: color-mix(in oklab, var(--color-yellow-500) 15%, var(--card)); }
+html.dark .bg-amber-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-amber-500) 11%, var(--card)); }
+html.dark :is(.bg-amber-100, .bg-amber-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-amber-500) 20%, var(--card)); }
+html.dark :is(.border-amber-100, .border-amber-200, .border-amber-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-amber-500) 42%, var(--card)); }
+html.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-amber-500) 55%, var(--ink)); }
+html.dark :is(.from-amber-50, .from-amber-100) { --tw-gradient-from: color-mix(in oklab, var(--color-amber-500) 15%, var(--card)); }
+html.dark :is(.to-amber-50, .to-amber-100) { --tw-gradient-to: color-mix(in oklab, var(--color-amber-500) 15%, var(--card)); }
+html.dark .bg-pink-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-pink-500) 11%, var(--card)); }
+html.dark :is(.bg-pink-100, .bg-pink-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-pink-500) 20%, var(--card)); }
+html.dark :is(.border-pink-100, .border-pink-200, .border-pink-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-pink-500) 42%, var(--card)); }
+html.dark :is(.text-pink-600, .text-pink-700, .text-pink-800, .text-pink-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-pink-500) 55%, var(--ink)); }
+html.dark :is(.from-pink-50, .from-pink-100) { --tw-gradient-from: color-mix(in oklab, var(--color-pink-500) 15%, var(--card)); }
+html.dark :is(.to-pink-50, .to-pink-100) { --tw-gradient-to: color-mix(in oklab, var(--color-pink-500) 15%, var(--card)); }
+html.dark .bg-rose-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-rose-500) 11%, var(--card)); }
+html.dark :is(.bg-rose-100, .bg-rose-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-rose-500) 20%, var(--card)); }
+html.dark :is(.border-rose-100, .border-rose-200, .border-rose-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-rose-500) 42%, var(--card)); }
+html.dark :is(.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-rose-500) 55%, var(--ink)); }
+html.dark :is(.from-rose-50, .from-rose-100) { --tw-gradient-from: color-mix(in oklab, var(--color-rose-500) 15%, var(--card)); }
+html.dark :is(.to-rose-50, .to-rose-100) { --tw-gradient-to: color-mix(in oklab, var(--color-rose-500) 15%, var(--card)); }
+html.dark .bg-teal-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-teal-500) 11%, var(--card)); }
+html.dark :is(.bg-teal-100, .bg-teal-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-teal-500) 20%, var(--card)); }
+html.dark :is(.border-teal-100, .border-teal-200, .border-teal-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-teal-500) 42%, var(--card)); }
+html.dark :is(.text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-teal-500) 55%, var(--ink)); }
+html.dark :is(.from-teal-50, .from-teal-100) { --tw-gradient-from: color-mix(in oklab, var(--color-teal-500) 15%, var(--card)); }
+html.dark :is(.to-teal-50, .to-teal-100) { --tw-gradient-to: color-mix(in oklab, var(--color-teal-500) 15%, var(--card)); }
+html.dark .bg-cyan-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-cyan-500) 11%, var(--card)); }
+html.dark :is(.bg-cyan-100, .bg-cyan-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-cyan-500) 20%, var(--card)); }
+html.dark :is(.border-cyan-100, .border-cyan-200, .border-cyan-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-cyan-500) 42%, var(--card)); }
+html.dark :is(.text-cyan-600, .text-cyan-700, .text-cyan-800, .text-cyan-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-cyan-500) 55%, var(--ink)); }
+html.dark :is(.from-cyan-50, .from-cyan-100) { --tw-gradient-from: color-mix(in oklab, var(--color-cyan-500) 15%, var(--card)); }
+html.dark :is(.to-cyan-50, .to-cyan-100) { --tw-gradient-to: color-mix(in oklab, var(--color-cyan-500) 15%, var(--card)); }
+html.dark .bg-emerald-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-emerald-500) 11%, var(--card)); }
+html.dark :is(.bg-emerald-100, .bg-emerald-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-emerald-500) 20%, var(--card)); }
+html.dark :is(.border-emerald-100, .border-emerald-200, .border-emerald-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-emerald-500) 42%, var(--card)); }
+html.dark :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-emerald-500) 55%, var(--ink)); }
+html.dark :is(.from-emerald-50, .from-emerald-100) { --tw-gradient-from: color-mix(in oklab, var(--color-emerald-500) 15%, var(--card)); }
+html.dark :is(.to-emerald-50, .to-emerald-100) { --tw-gradient-to: color-mix(in oklab, var(--color-emerald-500) 15%, var(--card)); }
+html.dark .bg-sky-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-sky-500) 11%, var(--card)); }
+html.dark :is(.bg-sky-100, .bg-sky-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-sky-500) 20%, var(--card)); }
+html.dark :is(.border-sky-100, .border-sky-200, .border-sky-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-sky-500) 42%, var(--card)); }
+html.dark :is(.text-sky-600, .text-sky-700, .text-sky-800, .text-sky-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-sky-500) 55%, var(--ink)); }
+html.dark :is(.from-sky-50, .from-sky-100) { --tw-gradient-from: color-mix(in oklab, var(--color-sky-500) 15%, var(--card)); }
+html.dark :is(.to-sky-50, .to-sky-100) { --tw-gradient-to: color-mix(in oklab, var(--color-sky-500) 15%, var(--card)); }
+html.dark .bg-lime-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-lime-500) 11%, var(--card)); }
+html.dark :is(.bg-lime-100, .bg-lime-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-lime-500) 20%, var(--card)); }
+html.dark :is(.border-lime-100, .border-lime-200, .border-lime-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-lime-500) 42%, var(--card)); }
+html.dark :is(.text-lime-600, .text-lime-700, .text-lime-800, .text-lime-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-lime-500) 55%, var(--ink)); }
+html.dark :is(.from-lime-50, .from-lime-100) { --tw-gradient-from: color-mix(in oklab, var(--color-lime-500) 15%, var(--card)); }
+html.dark :is(.to-lime-50, .to-lime-100) { --tw-gradient-to: color-mix(in oklab, var(--color-lime-500) 15%, var(--card)); }
+html.dark .bg-fuchsia-50:not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-fuchsia-500) 11%, var(--card)); }
+html.dark :is(.bg-fuchsia-100, .bg-fuchsia-200):not([class*="dark:bg-"]) { background-color: color-mix(in oklab, var(--color-fuchsia-500) 20%, var(--card)); }
+html.dark :is(.border-fuchsia-100, .border-fuchsia-200, .border-fuchsia-300):not([class*="dark:border-"]) { border-color: color-mix(in oklab, var(--color-fuchsia-500) 42%, var(--card)); }
+html.dark :is(.text-fuchsia-600, .text-fuchsia-700, .text-fuchsia-800, .text-fuchsia-900):not([class*="dark:text-"]) { color: color-mix(in oklab, var(--color-fuchsia-500) 55%, var(--ink)); }
+html.dark :is(.from-fuchsia-50, .from-fuchsia-100) { --tw-gradient-from: color-mix(in oklab, var(--color-fuchsia-500) 15%, var(--card)); }
+html.dark :is(.to-fuchsia-50, .to-fuchsia-100) { --tw-gradient-to: color-mix(in oklab, var(--color-fuchsia-500) 15%, var(--card)); }
+html.dark :is(.text-orange-700, .text-orange-800, .text-orange-900):not([class*="dark:text-"]) { color: var(--sun); }
+html.dark :is(.text-blue-800, .text-blue-900, .text-purple-700, .text-purple-800, .text-purple-900, .text-violet-700, .text-violet-800):not([class*="dark:text-"]) { color: var(--acc); }
+
+/* drawings in lessons are black ink on nothing, so they keep white paper at night */
+.paper { background: #fffefb; }
+
+/* ---------- pictures of the app on the landing page, one set per look ---------- */
+.shot { aspect-ratio: 16 / 10; background: var(--card) top left / cover; border: 1px solid var(--line); }
+html[data-theme="villa"]:not(.dark) .shot-lessons { background-image: url(/landing/lessons-villa-light.webp); }
+html[data-theme="villa"].dark .shot-lessons { background-image: url(/landing/lessons-villa-dark.webp); }
+html[data-theme="sbek"]:not(.dark) .shot-lessons { background-image: url(/landing/lessons-sbek-light.webp); }
+html[data-theme="sbek"].dark .shot-lessons { background-image: url(/landing/lessons-sbek-dark.webp); }
+html[data-theme="deco"]:not(.dark) .shot-lessons { background-image: url(/landing/lessons-deco-light.webp); }
+html[data-theme="deco"].dark .shot-lessons { background-image: url(/landing/lessons-deco-dark.webp); }
+html[data-theme="angkor"]:not(.dark) .shot-lessons { background-image: url(/landing/lessons-angkor-light.webp); }
+html[data-theme="angkor"].dark .shot-lessons { background-image: url(/landing/lessons-angkor-dark.webp); }
+html[data-theme="silk"]:not(.dark) .shot-lessons { background-image: url(/landing/lessons-silk-light.webp); }
+html[data-theme="silk"].dark .shot-lessons { background-image: url(/landing/lessons-silk-dark.webp); }
+html[data-theme="villa"]:not(.dark) .shot-ai { background-image: url(/landing/ai-villa-light.webp); }
+html[data-theme="villa"].dark .shot-ai { background-image: url(/landing/ai-villa-dark.webp); }
+html[data-theme="sbek"]:not(.dark) .shot-ai { background-image: url(/landing/ai-sbek-light.webp); }
+html[data-theme="sbek"].dark .shot-ai { background-image: url(/landing/ai-sbek-dark.webp); }
+html[data-theme="deco"]:not(.dark) .shot-ai { background-image: url(/landing/ai-deco-light.webp); }
+html[data-theme="deco"].dark .shot-ai { background-image: url(/landing/ai-deco-dark.webp); }
+html[data-theme="angkor"]:not(.dark) .shot-ai { background-image: url(/landing/ai-angkor-light.webp); }
+html[data-theme="angkor"].dark .shot-ai { background-image: url(/landing/ai-angkor-dark.webp); }
+html[data-theme="silk"]:not(.dark) .shot-ai { background-image: url(/landing/ai-silk-light.webp); }
+html[data-theme="silk"].dark .shot-ai { background-image: url(/landing/ai-silk-dark.webp); }
+html[data-theme="villa"]:not(.dark) .shot-forums { background-image: url(/landing/forums-villa-light.webp); }
+html[data-theme="villa"].dark .shot-forums { background-image: url(/landing/forums-villa-dark.webp); }
+html[data-theme="sbek"]:not(.dark) .shot-forums { background-image: url(/landing/forums-sbek-light.webp); }
+html[data-theme="sbek"].dark .shot-forums { background-image: url(/landing/forums-sbek-dark.webp); }
+html[data-theme="deco"]:not(.dark) .shot-forums { background-image: url(/landing/forums-deco-light.webp); }
+html[data-theme="deco"].dark .shot-forums { background-image: url(/landing/forums-deco-dark.webp); }
+html[data-theme="angkor"]:not(.dark) .shot-forums { background-image: url(/landing/forums-angkor-light.webp); }
+html[data-theme="angkor"].dark .shot-forums { background-image: url(/landing/forums-angkor-dark.webp); }
+html[data-theme="silk"]:not(.dark) .shot-forums { background-image: url(/landing/forums-silk-light.webp); }
+html[data-theme="silk"].dark .shot-forums { background-image: url(/landing/forums-silk-dark.webp); }

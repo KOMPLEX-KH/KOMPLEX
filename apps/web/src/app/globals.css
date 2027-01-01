@@ -1,6 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700;800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
+@import "./fonts.css";
+@import "./themes.css";
+
+/* lessons carry class names too */
+@source "../../public/lessons/topics";
 
 /* Tailwind v4: dark: utilities are active when .dark is on an ancestor */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -10,45 +13,11 @@ html {
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-foreground);
-  font-family:
-    "Noto Sans Khmer", "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-weight: 500;
   line-height: 1.6;
 }
 
-/* English text styling - use Inter for better English rendering */
-.en,
-.english {
-  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* Khmer text styling - use Noto Sans Khmer */
-.km,
-.khmer {
-  font-family: "Noto Sans Khmer", sans-serif;
-}
-
-/* Mixed content - default to Noto Sans Khmer with good fallbacks */
-body,
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-span,
-div {
-  font-family:
-    "Noto Sans Khmer", "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-button {
-  cursor: pointer;
-}
-
+button,
 a {
   cursor: pointer;
 }
@@ -120,14 +89,34 @@ a {
   margin-bottom: 1rem;
 }
 
+/* Dark mode adjustments for prose headings and text */
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4,
+.dark .prose h5,
+.dark .prose h6,
+.dark .prose p,
+.dark .prose li,
+.dark .prose ul,
+.dark .prose ol,
+.dark .prose blockquote,
+.dark .prose code,
+.dark .prose pre,
+.dark .prose table,
+.dark .prose th,
+.dark .prose td {
+  color: var(--ink);
+}
+
 /* LaTeX display math spacing */
 .katex-display {
   margin: 2rem 0;
 }
 
 .prose ul li::marker {
-  content: "• "; /* math example */
-  color: #7436e7; /* Tailwind indigo-500 */
+  content: "• ";
+  color: var(--pri);
   font-weight: bold;
 }
 
@@ -153,36 +142,4 @@ input[type="number"] {
 
 .animate-slide-down {
   animation: slide-down 0.2s ease-out;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@keyframes slide-down {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-down {
-  animation: slide-down 0.2s ease-out;
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none; /* IE & Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
 }

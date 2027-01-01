@@ -13,7 +13,6 @@ export default function Sidebar() {
 //     LayoutDashboard,
 //     BookOpen,
 //     MessageSquare,
-//     Video,
 //     Pencil,
 //     User
 // } from 'lucide-react';

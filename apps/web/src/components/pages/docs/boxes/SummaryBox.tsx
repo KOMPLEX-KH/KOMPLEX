@@ -18,7 +18,7 @@ export function SummaryBox({
         const SectionIcon = Icons[icon as keyof typeof Icons] as React.ComponentType<{ size?: number; className?: string }>;
         return (
           <div
-            key={section.key ?? index}
+            key={index}
             className="bg-white p-4 rounded-3xl border border-indigo-100 dark:bg-zinc-900 dark:border-indigo-500 shadow-sm"
           >
             <h4 className="font-semibold text-indigo-800 dark:text-indigo-400 mb-3 flex items-center gap-2">

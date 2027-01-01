@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { UserPlus, UserCheck, BookOpen, Video, MessageSquare } from 'lucide-react';
+import { UserPlus, UserCheck, BookOpen, MessageSquare } from 'lucide-react';
 import ContentError from '@/components/common/ContentError';
 import Blogs from '@/components/pages/users/Blogs';
-import VideoTab from '@/components/pages/users/Videos';
 import Forums from '@/components/pages/users/Forums';
 import { userProfileService } from '@/services/index';
 import { Profile, UserProfile } from '@core-types/api-types/profile';
@@ -16,7 +15,6 @@ import { meFollowService } from '@/services/index';
 const tabs = [
     // { id: 'blogs', label: 'ប្លុក', icon: BookOpen },
     { id: 'forums', label: 'ការពិភាក្សា', icon: MessageSquare },
-    { id: 'videos', label: 'វីដេអូ', icon: Video },
 ];
 
 export default function UserProfilePage() {
@@ -86,8 +84,6 @@ export default function UserProfilePage() {
         switch (activeTab) {
             // case 'blogs':
             //     return <Blogs userId={userId} />;
-            case 'videos':
-                return <VideoTab userId={userId} />;
             case 'forums':
                 return <Forums userId={userId} />;
             default:

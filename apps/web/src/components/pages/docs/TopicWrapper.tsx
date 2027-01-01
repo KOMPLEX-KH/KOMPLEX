@@ -33,7 +33,7 @@ export default function TopicWrapper({ title, children, prev, next }: TopicWrapp
         try {
             const dataUrl = await domtoimage.toPng(contentRef.current, {
                 quality: 2.0,
-                bgcolor: "#ffffff",
+                bgcolor: getComputedStyle(document.documentElement).getPropertyValue("--card"),
                 width: contentRef.current.offsetWidth * 2,
                 height: contentRef.current.offsetHeight * 2,
                 style: {
@@ -68,17 +68,17 @@ export default function TopicWrapper({ title, children, prev, next }: TopicWrapp
     const content = (
         <div
             ref={contentRef}
-            className={`bg-zinc-50 dark:lg:bg-zinc-900 dark:bg-transparent rounded-3xl lg:p-5 p-0 ${isFullScreen ? "w-full h-full p-6" : "lg:shadow-lg lg:bg-white dark:lg:bg-zinc-900"
+            className={`rounded-3xl lg:p-5 ${isFullScreen ? "w-full h-full p-6" : "p-0 lg:shadow-lg lg:bg-white"
                 }`}
         >
-            <div className="flex items-center justify-between">
-                <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-4 min-w-0">
                     <div className="flex gap-2 items-center">
-                        <h1 className="text-3xl font-black text-indigo-500">{title}</h1>
+                        <h1 className="text-3xl font-black text-indigo-600 dark:text-indigo-400 break-words min-w-0">{title}</h1>
                     </div>
                 </div>
 
-                <div className="relative">
+                <div className="relative shrink-0">
                     <Menu as="div" className="relative inline-block text-left">
                         <div className="flex items-center gap-2">
                             {isFullScreen ? (
@@ -153,12 +153,12 @@ export default function TopicWrapper({ title, children, prev, next }: TopicWrapp
             </div>
             <div className="w-full h-0.5 bg-zinc-100 dark:bg-zinc-800 mt-6"></div>
             {children}
-            <div className="w-full flex justify-between items-center mt-6 gap-6">
+            <div className="w-full flex justify-between items-center mt-6 gap-4">
                 {prev ? (
-                    <Link href={prev.link} className="max-w-[150px] lg:max-w-none">
-                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-full flex items-center gap-2 hover:bg-indigo-600 transition-colors">
-                            <ArrowLeft className="w-4 h-4" />
-                            <span className="line-clamp-1">{prev.title}</span>
+                    <Link href={prev.link} className="min-w-0">
+                        <button className="max-w-full bg-indigo-600 text-white px-4 py-2 rounded-full flex items-center gap-2 hover:bg-indigo-700 transition-colors">
+                            <ArrowLeft className="w-4 h-4 shrink-0" />
+                            <span className="line-clamp-1 text-left break-all">{prev.title}</span>
                         </button>
                     </Link>
                 ) : (
@@ -166,16 +166,16 @@ export default function TopicWrapper({ title, children, prev, next }: TopicWrapp
                         className="bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 px-4 py-2 rounded-full flex items-center gap-2 cursor-not-allowed"
                         disabled
                     >
-                        <ArrowLeft className="w-4 h-4" />
+                        <ArrowLeft className="w-4 h-4 shrink-0" />
                         <span>មុន</span>
                     </button>
                 )}
 
                 {next ? (
-                    <Link href={next.link} className="max-w-[150px] lg:max-w-none">
-                        <button className="bg-indigo-600 text-white px-4 py-2 rounded-full flex items-center gap-2 hover:bg-indigo-600 transition-colors">
-                            <span className="line-clamp-1">{next.title}</span>
-                            <ArrowRight className="w-4 h-4" />
+                    <Link href={next.link} className="min-w-0">
+                        <button className="max-w-full bg-indigo-600 text-white px-4 py-2 rounded-full flex items-center gap-2 hover:bg-indigo-700 transition-colors">
+                            <span className="line-clamp-1 text-left break-all">{next.title}</span>
+                            <ArrowRight className="w-4 h-4 shrink-0" />
                         </button>
                     </Link>
                 ) : (
@@ -184,7 +184,7 @@ export default function TopicWrapper({ title, children, prev, next }: TopicWrapp
                         disabled
                     >
                         <span>បន្ទាប់</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                 )}
             </div>

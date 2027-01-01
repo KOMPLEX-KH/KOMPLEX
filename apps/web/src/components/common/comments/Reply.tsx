@@ -5,16 +5,15 @@ import { Send, ThumbsUp } from 'lucide-react';
 import Link from 'next/link';
 import { ForumReply } from "@core-types/api-types/forums";
 import { getTimeAgo } from '@core-utils/formater';
-import { meForumReplyService, meVideoReplyService } from '@/services/index';
-import { VideoReply } from '@core-types/api-types/videos';
+import { meForumReplyService } from '@/services/index';
 import { useAuth } from "@hooks/useAuth";
 
 
 interface ReplyComponentProps {
-    reply: ForumReply | VideoReply;
+    reply: ForumReply;
     commentId: number; // Add parent comment ID
     onSubmitReply: (commentId: number, description: string) => void;
-    replyType: 'forum' | 'video';
+    replyType: 'forum';
     isReadOnly?: boolean;
 }
 
@@ -43,11 +42,7 @@ export default function ReplyComponent({ reply, commentId, onSubmitReply, replyT
         setLikeCount((prev: number) => wasLiked ? prev - 1 : prev + 1);
 
         try {
-            if (replyType === 'forum') {
-                await meForumReplyService.toggleForumReplyLike(reply.id, wasLiked);
-            } else {
-                await meVideoReplyService.toggleVideoReplyLike(reply.id, wasLiked);
-            }
+            await meForumReplyService.toggleForumReplyLike(reply.id, wasLiked);
         } catch (error) {
             console.error('Error toggling reply like:', error);
             // Revert optimistic update on error
@@ -66,11 +61,7 @@ export default function ReplyComponent({ reply, commentId, onSubmitReply, replyT
         if (replyText.trim()) {
             try {
                 const fullReply = `@${reply.username?.toString()} ${replyText.trim()}`;
-                if (replyType === 'forum') {
-                    await meForumReplyService.createForumReply(commentId, fullReply as string);
-                } else {
-                    await meVideoReplyService.createVideoReply(commentId, fullReply as string);
-                }
+                await meForumReplyService.createForumReply(commentId, fullReply as string);
                 onSubmitReply(commentId, fullReply); // Use parent comment ID instead of reply.id
                 setReplyText('');
                 setIsReplying(false);

@@ -761,7 +761,7 @@ function AIChatInner() {
 
                     {/* Bottom input & rating area, anchored within right panel */}
                     <div className={`mt-3 px-4 pb-2 fixed bottom-0 ${isSideBarCollapsed ? 'lg:left-4' : 'lg:left-76'} left-0 right-0  `}>
-                        <div className="absolute bottom-0 left-0 right-0 bg-gray-50 dark:bg-zinc-900 max-w-5xl mx-auto h-36 "></div>
+                        <div className="page-ground absolute bottom-0 left-0 right-0 max-w-5xl mx-auto h-36 "></div>
                         {activeRating ? (
                             <div className=" px-4 relative z-10">
                                 <AiRating

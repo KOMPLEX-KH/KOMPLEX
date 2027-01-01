@@ -3,7 +3,7 @@ import { Metadata } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://komplex.app";
 const siteName = "KOMPLEX";
 const siteDescription =
-  "KOMPLEX - វេទិកាសិក្សាគណិតវិទ្យា និងរូបវិទ្យាសម្រាប់សិស្សខ្មែរ។ រៀនជាមួយមេរៀនគុណភាពខ្ពស់ វីដេអូ លំហាត់ អត្ថបទ និងប្រព័ន្ធ AI សម្រាប់ជំនួយសិក្សា។";
+  "រៀនគណិតវិទ្យា រូបវិទ្យា គីមីវិទ្យា និងជីវវិទ្យា ដោយយល់ មិនមែនទន្ទេញ៖ មេរៀនមានអន្តរកម្ម ការពិភាក្សា និងតារា AI សម្រាប់សិស្សខ្មែរ។";
 
 const siteKeywords = [
   "KOMPLEX",
@@ -12,7 +12,8 @@ const siteKeywords = [
   "ការសិក្សា",
   "អប់រំ",
   "លំហាត់",
-  "វីដេអូ",
+  "គីមីវិទ្យា",
+  "ជីវវិទ្យា",
   "ពិភាក្សា",
   "STEM",
   "mathematics",

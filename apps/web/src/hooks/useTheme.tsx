@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
+import type { Look } from '@/constants/looks';
 
 export type Theme = 'light' | 'dark';
 
@@ -9,6 +10,9 @@ interface ThemeContextType {
     setTheme: (theme: Theme) => void;
     toggleTheme: () => void;
     isDark: boolean;
+    /** Which of the five looks is on. */
+    look: Look;
+    setLook: (look: Look) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | null>(null);

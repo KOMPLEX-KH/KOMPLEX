@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 import { ChevronDown, Check } from 'lucide-react';
-import { Grade } from '@core-types/api-types/curriculum';
 import { ICON_MAP } from '@/utils/icon';
-import { feedCurriculumsService } from '@/services';
+import { useCurriculum } from '@/hooks/useCurriculum';
 import DocHeaderSkeleton from './DocHeaderSkeleton';
 
 interface DocHeaderProps {
@@ -26,31 +25,7 @@ export default function DocHeader({
     const topicsScrollRef = useRef<HTMLDivElement>(null);
     const [isScrollingDown, setIsScrollingDown] = useState(false);
     const lastScrollYRef = useRef(0);
-    const [curriculum, setCurriculum] = useState<Grade[]>(
-        () => {
-            if (typeof window !== 'undefined') {
-                const stored = localStorage.getItem("curriculum");
-                return stored ? JSON.parse(stored) : [];
-            }
-            return [];
-        }
-    );
-
-    // Fallback fetch if curriculum is empty (shouldn't happen with layout.tsx)
-    useEffect(() => {
-        if (curriculum.length === 0) {
-            const fetchCurriculum = async () => {
-                try {
-                    const curriculumData = await feedCurriculumsService.getCurriculum();
-                    setCurriculum(curriculumData.data);
-                    localStorage.setItem('curriculum', JSON.stringify(curriculumData.data));
-                } catch (error) {
-                    console.error('Error fetching curriculum:', error);
-                }
-            };
-            fetchCurriculum();
-        }
-    }, [curriculum.length]);
+    const { curriculum } = useCurriculum();
 
     // Find the current grade and subject data
     const gradeData = curriculum.find(g => g.id === currentGrade?.id);
@@ -133,7 +108,7 @@ export default function DocHeader({
     return (
         <>
             {/* Desktop Subject Header */}
-            <div className="hidden lg:block fixed w-full top-14 z-40 bg-white/95 dark:bg-zinc-900/95 dark:border-zinc-800 backdrop-blur-md border-b border-indigo-500/10">
+            <div className="hidden lg:block fixed w-full top-14 pt-2 z-40 bg-white/95 dark:bg-zinc-900/95 dark:border-zinc-800 backdrop-blur-md border-b border-indigo-500/10">
                 <div className="max-w-full mx-auto px-5 py-2">
                     <div className="flex items-center justify-between gap-5">
                         <div className="flex items-center gap-4">
@@ -226,7 +201,7 @@ export default function DocHeader({
             </div>
 
             {/* Mobile Subject Navigation */}
-            <div className={`lg:hidden fixed w-full top-14 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-indigo-500/10 transition-transform duration-300 ${isScrollingDown ? '-translate-y-[300%]' : 'translate-y-0'
+            <div className={`lg:hidden fixed w-full top-14 pt-2 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-indigo-500/10 transition-transform duration-300 ${isScrollingDown ? '-translate-y-[300%]' : 'translate-y-0'
                 }`}>
                 <div className="max-w-full mx-auto px-5 py-2">
                     <div className="flex items-center justify-between gap-3">
@@ -299,7 +274,7 @@ export default function DocHeader({
             </div>
 
             {/* Mobile Content Navigation */}
-            <div className={`lg:hidden fixed w-full top-27 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-indigo-500/10 transition-transform duration-300 ${isScrollingDown ? '-translate-y-[300%]' : 'translate-y-0'
+            <div className={`lg:hidden fixed w-full top-29 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-indigo-500/10 transition-transform duration-300 ${isScrollingDown ? '-translate-y-[300%]' : 'translate-y-0'
                 }`}>
                 <div className="max-w-full mx-auto px-5 py-2">
                     <div className="flex items-center justify-start gap-3">
