@@ -43,7 +43,7 @@ export default function ExtraTabPage() {
   };
 
   return (
-    <div className="bg-gray-50 dark:bg-zinc-900 relative">
+    <div className="min-h-screen bg-gray-50 dark:bg-zinc-900 relative">
       <div className="pt-22 lg:pt-19 max-w-7xl mx-auto h-screen">
         <div className="flex gap-5 h-[calc(100vh-7rem)] lg:h-[calc(100vh-5rem)]">
           <Sidebar currentPath={currentPath} />

@@ -40,7 +40,7 @@ export function ExampleBox({ question, content, steps, answer }: ExampleBoxProps
                             <div className="font-semibold text-black">
                                 ជំហានទី{index + 1}៖ {step.title}
                             </div>
-                            <div className="font-mono text-sm p-3 rounded-lg border-2 border-gray-200 text-black">
+                            <div className="text-base p-3 rounded-lg border-2 border-gray-200 text-black">
                                 {step.content}
                             </div>
                         </div>
@@ -57,7 +57,7 @@ export function ExampleBox({ question, content, steps, answer }: ExampleBoxProps
                                     <div className="font-semibold text-black dark:text-white">
                                         ជំហានទី{index + 1}៖ {step.title}
                                     </div>
-                                    <div className="font-mono text-sm p-3 bg-white dark:bg-zinc-900 rounded-3xl border-2 border-gray-200 dark:border-zinc-700 text-black dark:text-white">
+                                    <div className="text-base p-3 bg-white dark:bg-zinc-900 rounded-3xl border-2 border-gray-200 dark:border-zinc-700 text-black dark:text-white">
                                         {step.content}
                                     </div>
                                 </div>

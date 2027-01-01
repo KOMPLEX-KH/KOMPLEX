@@ -21,7 +21,6 @@ module.exports = {
     if (path === "/") priority = 1.0;
     else if (path.includes("/docs/")) priority = 0.9;
     else if (path.includes("/ai/")) priority = 0.9;
-    else if (path.includes("/videos/")) priority = 0.8;
     else if (path.includes("/forums/")) priority = 0.8;
 
     return {

@@ -11,6 +11,7 @@ import ContentRendererV3 from "@/components/pages/docs/utils/ContentRendererV2";
 import ComingSoon from "@/components/pages/docs/ComingSoon";
 import Skeleton from "@/components/pages/docs/Skeleton";
 import { feedCurriculumsService } from "@/services";
+import { useCurriculum } from "@/hooks/useCurriculum";
 import { DoTopicExercise } from "@/components/pages/docs/boxes/DoTopicExercise";
 import ContentError from "@/components/common/ContentError";
 import AiButton from "@/components/pages/docs/AiButton";
@@ -51,31 +52,7 @@ export default function Page() {
     const [isLoadingTopic, setIsLoadingTopic] = useState(true);
     const [isExercise, setIsExercise] = useState(false);
     const [error, setError] = useState(false);
-    // Curriculum state (for sidebar only) - initialized from localStorage
-    const [curriculum, setCurriculum] = useState<Grade[]>(() => {
-        if (typeof window !== 'undefined') {
-            const stored = localStorage.getItem("curriculum");
-            return stored ? JSON.parse(stored) : [];
-        }
-        return [];
-    });
-
-    // Fallback fetch if curriculum is empty (shouldn't happen with layout.tsx)
-    useEffect(() => {
-        if (curriculum.length === 0) {
-            const fetchCurriculum = async () => {
-                try {
-                    const curriculumData = await feedCurriculumsService.getCurriculum();
-                    setCurriculum(curriculumData.data);
-                    localStorage.setItem('curriculum', JSON.stringify(curriculumData.data));
-                } catch (error) {
-                    console.error('Error fetching curriculum:', error);
-                }
-            };
-            fetchCurriculum();
-        }
-    }, [curriculum.length, params.grade, params.subject, params.lesson, params.topic]);
-
+    const { curriculum, failed } = useCurriculum();
 
     // Fetch topic component (just the JSON string)
     useEffect(() => {
@@ -98,13 +75,18 @@ export default function Page() {
             }
         };
 
+        // The list says whether this topic is an exercise
+        if (curriculum.length === 0 && !failed) return;
+
         if (curriculum.find(g => g.id === parseInt(params.grade))?.subjects.find(s => s.id === parseInt(params.subject))?.lessons.find(l => l.id === parseInt(params.lesson))?.topics.find(t => t.id === parseInt(params.topic))?.exerciseId) {
             setIsExercise(true);
             return;
         }
 
+        setIsExercise(false);
+        setError(false);
         fetchTopicComponent();
-    }, [params.grade, params.subject, params.lesson, params.topic]);
+    }, [curriculum, failed, params.grade, params.subject, params.lesson, params.topic]);
 
     // Update navigation when curriculum or params change
     useEffect(() => {
@@ -163,7 +145,6 @@ export default function Page() {
 
     // Show not found if no topic component
     if (!topicComponent || JSON.parse(topicComponent)?.length === 0) {
-        console.log("No topic component");
         return (
             <div className="flex bg-gray-50 dark:bg-zinc-900 min-h-screen">
                 <Sidebar
@@ -222,7 +203,7 @@ export default function Page() {
     const Component = topicComponent ? deserializeTopicContentV3(topicComponent as string) : null;
 
     return (
-        <div className="flex bg-gray-50 dark:lg:bg-zinc-800 dark:bg-zinc-900 min-h-screen ">
+        <div className="flex bg-gray-50 dark:bg-zinc-900 min-h-screen">
             <Sidebar
                 currentGrade={{ id: parseInt(params.grade) }}
                 currentSubject={{ id: parseInt(params.subject) }}

@@ -7,6 +7,9 @@ import { Object3D, Mesh } from 'three';
 import { ThreeDProps } from '@core-types/docs/threeD';
 import { Logo } from '../common/Logo';
 
+// Lesson models that ship with the app live under /lessons, the rest on the assets server.
+const modelAddress = (src: unknown) => typeof src === 'string' && src.startsWith('/lessons/') ? src : "https://assets.komplex.app" + src;
+
 // Error Boundary for catching React rendering errors
 class ThreeDErrorBoundary extends Component<
     { children: ReactNode; onError: (error: Error) => void },
@@ -52,7 +55,7 @@ const Model = ({ modelUrl, scale = 0.1, onError }: {
     scale: number;
     onError: (error: Error) => void;
 }) => {
-    const { scene } = useGLTF(modelUrl);
+    const { scene } = useGLTF(modelUrl, '/draco/');
 
     useEffect(() => {
         try {
@@ -163,7 +166,7 @@ export const ThreeD: React.FC<ThreeDProps> = ({
     const [isLoading, setIsLoading] = useState(true);
     const [hasError, setHasError] = useState(false);
     const [error, setError] = useState<Error | null>(null);
-    const [source, setSource] = useState("https://assets.komplex.app" + src);
+    const [source, setSource] = useState(() => modelAddress(src));
 
     // Determine if src is a string (GLB model) or ReactNode (custom content)
     const isModelUrl = typeof src === 'string';
@@ -196,7 +199,7 @@ export const ThreeD: React.FC<ThreeDProps> = ({
     // Reset loading state when src changes
     useEffect(() => {
         if (isModelUrl) {
-            setSource("https://assets.komplex.app" + src);
+            setSource(modelAddress(src));
             setIsLoading(true);
             setLoadingProgress(0);
             setHasError(false);
@@ -338,9 +341,9 @@ export const ThreeD: React.FC<ThreeDProps> = ({
                         )}
 
                         {/* @ts-expect-error - ambientLight is a valid JSX element in react-three/fiber */}
-                        <ambientLight intensity={0.5} />
+                        <ambientLight intensity={1.4} />
                         {/* @ts-expect-error - directionalLight is a valid JSX element in react-three/fiber */}
-                        <directionalLight position={[3, 5, 2]} intensity={1} />
+                        <directionalLight position={[3, 5, 2]} intensity={2.2} />
                     </Canvas>
                 </ThreeDErrorBoundary>
             ) : (

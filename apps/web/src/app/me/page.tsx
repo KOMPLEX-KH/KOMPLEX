@@ -4,14 +4,13 @@
 
 import { useEffect, useState, type ReactNode, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Video, MessageSquare, UserCircle, Mail, AtSign, Phone, Calendar, ShieldCheck, ShieldAlert, User as UserIcon, Camera } from 'lucide-react';
+import { MessageSquare, UserCircle, Mail, AtSign, Phone, Calendar, ShieldCheck, ShieldAlert, User as UserIcon, Camera } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
 import MeSkeleton from '@/components/pages/me/MeSkeleton';
 import { authService, uploadService } from '@/services/index';
 import ContentError from '@/components/common/ContentError';
 import Link from 'next/link';
 import AllMeForums from '@/components/pages/me/forums/AllMeForums';
-import AllMeVideos from '@/components/pages/me/videos/AllMeVideos';
 import { Profile } from '@core-types/api-types/profile';
 import { formatToKhmerMonthYear } from '@core-utils/formater';
 
@@ -164,18 +163,6 @@ function MePageContent() {
                                         <span>វេទិកា</span>
                                     </span>
                                 </Link>
-                                <Link
-                                    href="/me?tab=videos"
-                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === 'videos'
-                                        ? 'bg-indigo-600 text-white'
-                                        : 'bg-white text-gray-600 dark:text-zinc-400 border border-gray-200 dark:border-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-800'
-                                        }`}
-                                >
-                                    <span className="inline-flex items-center gap-2">
-                                        <Video className="w-4 h-4" />
-                                        <span>វីដេអូ</span>
-                                    </span>
-                                </Link>
                             </nav>
                         </div>
                     </div>
@@ -276,7 +263,6 @@ function MePageContent() {
 
                     {activeTab === 'forums' && <AllMeForums />}
 
-                    {activeTab === 'videos' && <AllMeVideos />}
                 </div>
             </div>
         </div>

@@ -6,13 +6,12 @@ import Link from 'next/link';
 import { ForumComment, ForumReply } from '@core-types/api-types/forums';
 import { getTimeAgo } from '@core-utils/formater';
 import ReplyComponent from './Reply';
-import { VideoComment, VideoReply } from '@core-types/api-types/videos';
-import { meForumCommentService, meVideoCommentService, meForumReplyService, meVideoReplyService, feedVideoReplyService, feedForumReplyService } from '@/services/index';
+import { meForumCommentService, meForumReplyService, feedForumReplyService } from '@/services/index';
 import { useAuth } from '@hooks/useAuth';
 
 interface CommentComponentProps {
-    comment: ForumComment | VideoComment;
-    commentType: 'forum' | 'video';
+    comment: ForumComment;
+    commentType: 'forum';
     isReadOnly?: boolean;
 }
 
@@ -28,7 +27,7 @@ export default function CommentComponent({
     const [isReplying, setIsReplying] = useState(false);
     const [replyText, setReplyText] = useState('');
     const [isLiking, setIsLiking] = useState(false);
-    const [replies, setReplies] = useState<ForumReply[] | VideoReply[]>([]);
+    const [replies, setReplies] = useState<ForumReply[]>([]);
     const [isLoadingReplies, setIsLoadingReplies] = useState(false);
     const [isShowingReplies, setIsShowingReplies] = useState(false);
     const [repliesError, setRepliesError] = useState<string | null>(null);
@@ -45,21 +44,12 @@ export default function CommentComponent({
             setIsLoadingReplies(true);
             setRepliesError(null);
 
-            let fetchedReplies: ForumReply[] | VideoReply[] = [];
-            if (commentType === 'video') {
-                const response = await feedVideoReplyService.getVideoReplies(comment.id);
-                // if (response.success) {
-                //     fetchedReplies = response.data as VideoReply[];
-                // } else {
-                //     setRepliesError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
-                // }
+            let fetchedReplies: ForumReply[] = [];
+            const response = await feedForumReplyService.getForumReplies(comment.id);
+            if (response.success) {
+                fetchedReplies = response.data as ForumReply[];
             } else {
-                const response = await feedForumReplyService.getForumReplies(comment.id);
-                if (response.success) {
-                    fetchedReplies = response.data as ForumReply[];
-                } else {
-                    setRepliesError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
-                }
+                setRepliesError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
             }
 
             setReplies(fetchedReplies);
@@ -88,11 +78,7 @@ export default function CommentComponent({
         setLikeCount((prev: number) => wasLiked ? prev - 1 : prev + 1);
 
         try {
-            if (commentType === 'forum') {
-                await meForumCommentService.toggleForumCommentLike(comment.id, wasLiked);
-            } else {
-                await meVideoCommentService.toggleVideoCommentLike(comment.id, wasLiked);
-            }
+            await meForumCommentService.toggleForumCommentLike(comment.id, wasLiked);
         } catch (error) {
             console.error('Error toggling comment like:', error);
             // Revert optimistic update on error
@@ -109,11 +95,7 @@ export default function CommentComponent({
                 openLoginModal();
                 return;
             }
-            if (commentType === 'forum') {
-                await meForumReplyService.createForumReply(replyToId, description);
-            } else {
-                await meVideoReplyService.createVideoReply(replyToId, description);
-            }
+            await meForumReplyService.createForumReply(replyToId, description);
 
             // Refresh replies after posting
             await fetchReplies();
@@ -239,7 +221,7 @@ export default function CommentComponent({
                         replies.map((reply, index) => (
                             <ReplyComponent
                                 key={`${commentType}-reply-${reply.id || `temp-${index}`}-${reply.createdAt || Date.now()}`}
-                                reply={reply as ForumReply | VideoReply}
+                                reply={reply as ForumReply}
                                 commentId={comment.id}
                                 onSubmitReply={handleSubmitReply}
                                 replyType={commentType}

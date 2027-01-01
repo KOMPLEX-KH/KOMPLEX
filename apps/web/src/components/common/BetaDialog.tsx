@@ -1,7 +1,7 @@
 import { Transition } from "@headlessui/react";
 import { Dialog } from "@headlessui/react";
 import { Fragment } from "react";
-import { Sparkles, BookOpen, MessageSquare, Video, Users, Brain, Zap, GraduationCap, Calendar, Gamepad2, AlertTriangle, Facebook, X, CheckCircle2, Rocket } from "lucide-react";
+import { Sparkles, BookOpen, MessageSquare, Users, Brain, Zap, GraduationCap, Calendar, Gamepad2, AlertTriangle, Facebook, X, CheckCircle2, Rocket } from "lucide-react";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 
@@ -15,11 +15,6 @@ const betaFeatures = [
         icon: MessageSquare,
         title: "ពិភាក្សា",
         description: "អាចបង្កើតប្រកាស ធ្វើមតិ និងចែករំលែកព័ត៌មានជាមួយសហគមន៍"
-    },
-    {
-        icon: Video,
-        title: "វីដេអូ",
-        description: "អាចបង្ហោះ សាកល្បង និងចែករំលែកវីដេអូបង្រៀនដោយសេរី"
     },
     {
         icon: Users,
@@ -43,11 +38,6 @@ const futureFeatures = [
         icon: Rocket,
         title: "កម្មវិធី Mobile",
         description: "ទាញយកកម្មវិធីសម្រាប់ iOS និង Android"
-    },
-    {
-        icon: GraduationCap,
-        title: "វីដេអូដែលផ្ដល់ដោយគ្រូ",
-        description: "វីដេអូត្រូវបានចាត់ថ្នាក់ និងបង្ហោះដោយគ្រូ ឬអ្នកបង្រៀនដែលអាចទុកចិត្តបាន"
     },
     {
         icon: BookOpen,
@@ -83,10 +73,6 @@ const limitations = [
     {
         title: "ល្បឿនកម្មវិធី និងការឆ្លើយតបរបស់ AI",
         description: "ល្បឿនកម្មវិធីនឹងកំពុងកែលម្អ និងការឆ្លើយតបរបស់ AI អាចយឺត"
-    },
-    {
-        title: "មុខងារវីដេអូអាចផ្លាស់ប្ដូរ",
-        description: "មុខងារវីដេអូអាចផ្លាស់ប្ដូរនៅពេលអនាគត"
     },
     {
         title: "ទិន្នន័យអ្នកប្រើប្រាស់អាចត្រូវបានលុប",

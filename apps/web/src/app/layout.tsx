@@ -1,6 +1,6 @@
 'use client';
 
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/common/Header";
 import ModalRoot from "@/components/common/ModalRoot";
@@ -13,21 +13,12 @@ import "katex/dist/katex.min.css";
 import { GA_MEASUREMENT_ID } from "@/configs/googleAnalytics";
 import AnalyticsListener from "./analytics-listener";
 import { metadataConfig } from "@/configs/metadata";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import { DEFAULT_LOOK, LOOKS, type Look } from "@/constants/looks";
+import { LESSONS_VERSION } from "@/constants/lessons";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 function RootLayoutInner({
@@ -36,6 +27,7 @@ function RootLayoutInner({
   children: React.ReactNode;
 }>) {
   const [theme, setThemeState] = useState<'light' | 'dark'>('light');
+  const [look, setLookState] = useState<Look>(DEFAULT_LOOK);
   const isFirstPersistRun = useRef(true);
 
   useEffect(() => {
@@ -43,6 +35,8 @@ function RootLayoutInner({
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
     const preferDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
     setThemeState(preferDark ? 'dark' : 'light');
+    const storedLook = localStorage.getItem('colorTheme');
+    setLookState(LOOKS.find(({ id }) => id === storedLook)?.id ?? DEFAULT_LOOK);
   }, []);
 
   useEffect(() => {
@@ -60,16 +54,29 @@ function RootLayoutInner({
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
+  // themeScript has set the stored look already; the first run only has the default
+  const isFirstLookRun = useRef(true);
+  useEffect(() => {
+    if (!isFirstLookRun.current) document.documentElement.dataset.theme = look;
+    isFirstLookRun.current = false;
+  }, [look]);
+
   const setTheme = useCallback((next: 'light' | 'dark') => setThemeState(next), []);
   const toggleTheme = useCallback(() => setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark')), []);
+  const setLook = useCallback((next: Look) => {
+    localStorage.setItem('colorTheme', next);
+    setLookState(next);
+  }, []);
   const themeValue = useMemo(
     () => ({
       theme,
       setTheme,
       toggleTheme,
       isDark: theme === 'dark',
+      look,
+      setLook,
     }),
-    [theme, setTheme, toggleTheme]
+    [theme, setTheme, toggleTheme, look, setLook]
   );
 
   useEffect(() => {
@@ -91,17 +98,23 @@ function RootLayoutInner({
     fetchCurriculum();
   }, []);
 
-  // Runs before first paint — prevents flash of wrong theme (must match init logic in useEffect below)
+  // Runs before first paint: no flash of the wrong theme, and no old list of lessons after an update
   const themeScript = `
 (function() {
   var stored = localStorage.getItem('theme');
   var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
+  var look = localStorage.getItem('colorTheme');
+  document.documentElement.dataset.theme = ${JSON.stringify(LOOKS.map(({ id }) => id))}.indexOf(look) < 0 ? '${DEFAULT_LOOK}' : look;
+  if (localStorage.getItem('lessonsVersion') !== '${LESSONS_VERSION}') {
+    localStorage.removeItem('curriculum');
+    localStorage.setItem('lessonsVersion', '${LESSONS_VERSION}');
+  }
 })();
 `;
 
   return (
-    <html lang="kh" className={`${poppins.className} ${theme === 'dark' ? 'dark' : ''}`} suppressHydrationWarning>
+    <html lang="km" className={theme === 'dark' ? 'dark' : ''} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta charSet="utf-8" />
@@ -109,7 +122,7 @@ function RootLayoutInner({
         <meta httpEquiv="x-ua-compatible" content="IE=edge" />
 
         {/* Primary Meta Tags */}
-        <title>{metadataConfig.siteName} - {metadataConfig.siteDescription}</title>
+        <title>{`${metadataConfig.siteName} - ${metadataConfig.siteDescription}`}</title>
         <meta name="title" content={metadataConfig.siteName} />
         <meta name="description" content={metadataConfig.siteDescription} />
         <meta name="keywords" content={metadataConfig.siteKeywords} />
@@ -118,15 +131,15 @@ function RootLayoutInner({
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="language" content="Khmer" />
         <meta name="revisit-after" content="7 days" />
-        <meta name="theme-color" content="#4f46e5" />
-        <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#1f6b54" />
+        <meta name="color-scheme" content="light dark" />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:url" content={metadataConfig.siteUrl} />
         <meta property="og:title" content={metadataConfig.siteName} />
         <meta property="og:description" content={metadataConfig.siteDescription} />
-        <meta property="og:image" content={`${metadataConfig.siteUrl}/logo.png`} />
+        <meta property="og:image" content={`${metadataConfig.siteUrl}/logo-text.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={metadataConfig.siteName} />
@@ -139,7 +152,7 @@ function RootLayoutInner({
         <meta name="twitter:url" content={metadataConfig.siteUrl} />
         <meta name="twitter:title" content={metadataConfig.siteName} />
         <meta name="twitter:description" content={metadataConfig.siteDescription} />
-        <meta name="twitter:image" content={`${metadataConfig.siteUrl}/logo.png`} />
+        <meta name="twitter:image" content={`${metadataConfig.siteUrl}/logo-text.png`} />
         <meta name="twitter:image:alt" content={metadataConfig.siteName} />
         <meta name="twitter:creator" content="@komplex_app" />
         <meta name="twitter:site" content="@komplex_app" />
@@ -166,19 +179,9 @@ function RootLayoutInner({
         <link rel="alternate" hrefLang="en" href={`${metadataConfig.siteUrl}/en`} />
         <link rel="alternate" hrefLang="x-default" href={metadataConfig.siteUrl} />
 
-        {/* Fonts */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;700&display=swap&subset=khmer"
-          rel="stylesheet"
-        />
-
         {/* Preconnect for Performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.desmos.com" />
-
-        <title>KOMPLEX</title>
 
         {/* Google Analytics */}
         <Script
@@ -225,7 +228,7 @@ function RootLayoutInner({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} antialiased bg-zinc-900`}
+        className={`${geistMono.variable} antialiased`}
       >
         <Suspense fallback={null}>
           <AnalyticsListener />

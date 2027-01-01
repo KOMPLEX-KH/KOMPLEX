@@ -24,7 +24,7 @@ export const VideoExplanationBox = ({ src, videoTitle, explanation }: VideoBoxPr
                                 <>
                                     <VideoPlayer
                                         src={source}
-                                        poster="/angkor.jpg"
+                                        poster="/themes/angkor-light.svg"
                                         className="rounded-lg shadow-md h-auto w-full"
                                     />
                                     <button
@@ -118,7 +118,7 @@ export const VideoExplanationBox = ({ src, videoTitle, explanation }: VideoBoxPr
                                         {source ? (
                                             <VideoPlayer
                                                 src={source}
-                                                poster="/angkor.jpg"
+                                                poster="/themes/angkor-light.svg"
                                                 className="w-full h-auto max-h-[80vh] object-contain"
                                             />
                                         ) : (

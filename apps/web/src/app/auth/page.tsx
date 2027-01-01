@@ -230,7 +230,7 @@ export default function AuthPage() {
                         {!isForgotPassword && !isOtpView && (
                             <div className="text-center mb-8">
                                 <Link href="/" className="flex items-center justify-center gap-2 mb-4">
-                                    <Logo variant={isDark ? 'light' : 'default'} size='lg' showBeta={false} />
+                                    <Logo size='lg' showBeta={false} />
                                 </Link>
                             </div>
                         )}

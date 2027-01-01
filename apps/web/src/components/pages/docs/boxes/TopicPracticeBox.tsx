@@ -27,10 +27,10 @@ export function TopicPracticeBox({ exercises }: TopicPracticeBoxProps) {
         </div>
       </div>
       {/* Exercises */}
-      {exercises.map((exercise) => (
+      {exercises.map((exercise, n) => (
         <div
-          key={exercise.id}
-          className="lg:bg-white lg:rounded-3xl lg:border lg:border-indigo-200 lg:shadow-sm overflow-hidden"
+          key={n}
+          className="lg:bg-white rounded-3xl lg:border lg:border-indigo-200 lg:shadow-sm overflow-hidden"
         >
           {/* Exercise Header */}
           <div className="lg:bg-indigo-50 lg:p-4 py-4">
@@ -45,7 +45,7 @@ export function TopicPracticeBox({ exercises }: TopicPracticeBoxProps) {
           <div className="lg:p-4 py-4 space-y-4">
             <div className="space-y-4">
               {exercise.problems.map((problem, index) => {
-                const questionId = `${exercise.id}-${index}`;
+                const questionId = `${n}-${index}`;
                 return (
                   <div
                     key={index}

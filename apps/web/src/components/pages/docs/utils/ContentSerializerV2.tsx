@@ -326,18 +326,7 @@ function deserializeElementValue(
     const { children, ...restProps } = obj.props || {};
     const deserializedProps: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(restProps)) {
-      if (Array.isArray(v)) {
-        deserializedProps[k] = v.map((item, index) => {
-          const node = deserializeElementValue(item as any);
-          return React.isValidElement(node)
-            ? React.cloneElement(node, { key: index })
-            : node;
-        });
-      } else if (typeof v === "object" && v !== null && "type" in (v as any)) {
-        deserializedProps[k] = deserializeElementValue(v as any);
-      } else {
-        deserializedProps[k] = v as unknown;
-      }
+      deserializedProps[k] = reviveMixed(v);
     }
     return React.createElement(
       Component,
@@ -501,6 +490,31 @@ function deserializeElementValue(
   return null;
 }
 
+/** Rebuild a prop: elements become React nodes, everything else (numbers, lists, plain objects) stays as it is. */
+function reviveMixed(node: unknown): unknown {
+  if (node == null) return node;
+  if (typeof node === "string" || typeof node === "number") return node;
+  if (Array.isArray(node)) {
+    return node.map((item, index) => {
+      const made = reviveMixed(item);
+      return React.isValidElement(made) ? React.cloneElement(made, { key: index }) : made;
+    });
+  }
+  if (typeof node === "object") {
+    // If this object is a serialized element (has type), build a ReactNode
+    if ("type" in (node as Record<string, unknown>)) {
+      return deserializeElementValue(node as any);
+    }
+    // Plain object: deep-walk properties and revive nested serialized nodes
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+      out[k] = reviveMixed(v);
+    }
+    return out;
+  }
+  return node;
+}
+
 /**
  * Serialize TopicContent_V3[] to JSON
  * Converts any ReactNode props to JSON trees using element serialization
@@ -582,25 +596,6 @@ export function deserializeTopicContentV3(jsonString: string): TopicContent_V3[]
     console.warn("deserializeTopicContentV3: Parsed data is not an array", { parsed });
     return [];
   }
-
-  const reviveMixed = (node: unknown): unknown => {
-    if (node == null) return node;
-    if (typeof node === "string" || typeof node === "number") return node;
-    if (Array.isArray(node)) return node.map(reviveMixed);
-    if (typeof node === "object") {
-      // If this object is a serialized element (has type), build a ReactNode
-      if ("type" in (node as Record<string, unknown>)) {
-        return deserializeElementValue(node as any);
-      }
-      // Plain object: deep-walk properties and revive nested serialized nodes
-      const out: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
-        out[k] = reviveMixed(v);
-      }
-      return out;
-    }
-    return node;
-  };
 
   try {
     return data.map((entry) => {

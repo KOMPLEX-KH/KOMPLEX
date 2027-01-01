@@ -218,7 +218,7 @@ export default function ForumCard({ isFromBasePage, post, onCommentClick, onLike
                 </button>
                 {
                     isFromBasePage ? (
-                        <Link href={`/forum/${post.id}`} className="flex items-center gap-1.5 text-indigo-500 text-sm font-medium cursor-pointer transition-all duration-200 py-1.5 px-3 rounded-full border-none bg-none hover:text-indigo-600 hover:bg-indigo-50/60">
+                        <Link href={`/forums/${post.id}`} className="flex items-center gap-1.5 text-indigo-500 text-sm font-medium cursor-pointer transition-all duration-200 py-1.5 px-3 rounded-full border-none bg-none hover:text-indigo-600 hover:bg-indigo-50/60">
                             <MessageCircle className="w-4 h-4" /> <span className="text-gray-500 dark:text-zinc-400">ឆ្លើយតប </span>
                         </Link>
                     ) : (

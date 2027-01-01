@@ -1,5 +1,6 @@
 'use client';
 
+import { Mark } from "@/components/common/Logo";
 import { Fragment, useState } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import Link from 'next/link';
@@ -332,7 +333,7 @@ export default function AuthModal({ open, onClose }: AuthModalProps) {
                                     <div className="flex items-start justify-between">
                                         <Dialog.Title className="sr-only">Authentication</Dialog.Title>
                                         <Link href="/" className="flex items-center justify-center gap-2 mb-4">
-                                            <img src="/logo.png" alt="" className='w-8 h-8' />
+                                            <Mark className="w-8 h-8" />
                                             <div>
                                                 <span className="text-2xl font-extrabold tracking-tight text-indigo-600 dark:text-indigo-400">KOM</span>
                                                 <span className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">PLEX</span>

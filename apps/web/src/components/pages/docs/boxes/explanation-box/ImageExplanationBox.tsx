@@ -2,17 +2,14 @@
 
 import { Image as ImageIcon, Maximize2, X } from 'lucide-react'
 import { Dialog, Transition } from '@headlessui/react'
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useState } from 'react'
 import Image from 'next/image'
 import { ImageBoxProps } from "@core-types/docs/boxProps";
 
 export const ImageExplanationBox = ({ src, imageAlt, explanation, title }: ImageBoxProps) => {
     const [isModalOpen, setIsModalOpen] = useState(false)
-    const [source, setSource] = useState("https://assets.komplex.app" + src);
-
-    useEffect(() => {
-        setSource("https://assets.komplex.app" + src);
-    }, [src]);
+    // Pictures of the built-in lessons ship with the app, the others come from the assets server
+    const source = src.startsWith('/lessons/') ? src : "https://assets.komplex.app" + src;
 
     return (
         <>
@@ -25,7 +22,7 @@ export const ImageExplanationBox = ({ src, imageAlt, explanation, title }: Image
                                 alt={imageAlt}
                                 width={800}
                                 height={600}
-                                className="rounded-3xl h-auto w-full object-contain"
+                                className="rounded-3xl h-auto w-full object-contain paper"
                             />
                             <button
                                 onClick={() => setIsModalOpen(true)}
@@ -107,7 +104,7 @@ export const ImageExplanationBox = ({ src, imageAlt, explanation, title }: Image
                                             alt={imageAlt}
                                             width={1200}
                                             height={800}
-                                            className="w-full h-auto max-h-[80vh] object-contain"
+                                            className="w-full h-auto max-h-[80vh] object-contain paper"
                                         />
                                     </div>
                                 </Dialog.Panel>

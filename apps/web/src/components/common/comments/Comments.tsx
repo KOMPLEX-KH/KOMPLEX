@@ -2,14 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { ForumComment } from '@core-types/api-types/forums';
-import type { VideoComment } from '@core-types/api-types/videos';
 import CommentComponent from './Comment';
 import ContentError from '@/components/common/ContentError';
-import { feedVideoCommentService, meForumCommentService, meVideoCommentService, feedForumCommentService } from '@/services/index';
+import { meForumCommentService, feedForumCommentService } from '@/services/index';
 import { useAuth } from '@hooks/useAuth';
 
 interface CommentProps {
-    type: 'forum' | 'video';
+    type: 'forum';
     parentId: number;
     focusInput?: boolean;
     isReadOnly?: boolean;
@@ -17,7 +16,7 @@ interface CommentProps {
 }
 
 export default function Comments({ type, parentId, focusInput = false, isReadOnly = false, onClose }: CommentProps) {
-    const [comments, setComments] = useState<ForumComment[] | VideoComment[]>([]);
+    const [comments, setComments] = useState<ForumComment[]>([]);
     const [newComment, setNewComment] = useState('');
     const [isCommentActive, setIsCommentActive] = useState(focusInput);
     const [error, setError] = useState<string>('');
@@ -34,21 +33,12 @@ export default function Comments({ type, parentId, focusInput = false, isReadOnl
                 setIsLoading(true);
                 setCommentsError(null);
 
-                let fetchedComments: ForumComment[] | VideoComment[] = [];
-                if (type === 'video') {
-                    const response = await feedVideoCommentService.getVideoComments(parentId.toString());
-                    if (response.success) {
-                        fetchedComments = response.data as VideoComment[];
-                    } else {
-                        setCommentsError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
-                    }
+                let fetchedComments: ForumComment[] = [];
+                const response = await feedForumCommentService.getForumComments(parentId.toString());
+                if (response.success) {
+                    fetchedComments = response.data as ForumComment[];
                 } else {
-                    const response = await feedForumCommentService.getForumComments(parentId.toString());
-                    if (response.success) {
-                        fetchedComments = response.data as ForumComment[];
-                    } else {
-                        setCommentsError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
-                    }
+                    setCommentsError('មានបញ្ហាក្នុងការទាញយកការឆ្លើយតប។ សូមព្យាយាមម្តងទៀត។');
                 }
 
                 setComments(fetchedComments);
@@ -82,13 +72,7 @@ export default function Comments({ type, parentId, focusInput = false, isReadOnl
         setError('');
 
         try {
-            let newCommentData: ForumComment | VideoComment;
-
-            if (type === 'video') {
-                newCommentData = await meVideoCommentService.createVideoComment(parentId, newComment);
-            } else {
-                newCommentData = await meForumCommentService.createForumComment(parentId, newComment);
-            }
+            const newCommentData: ForumComment = await meForumCommentService.createForumComment(parentId, newComment);
 
             // Optimistically add the new comment to the list
             // Ensure the comment has required fields before adding
@@ -110,7 +94,7 @@ export default function Comments({ type, parentId, focusInput = false, isReadOnl
                 if (exists) {
                     return prev;
                 }
-                return [...prev, commentWithDefaults] as ForumComment[] | VideoComment[];
+                return [...prev, commentWithDefaults] as ForumComment[];
             });
 
             // Clear the comment input

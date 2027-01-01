@@ -29,6 +29,7 @@ function shuffleQuestions(questions: ExerciseQuestion[]): ExerciseQuestion[] {
 
   return shuffledQuestions.map((question) => {
     const originalOptions = [...question.options];
+    const order = shuffleArray(originalOptions.map((_, index) => index));
     // Ensure correctAnswer is a number
     const originalCorrectAnswer = typeof question.correctAnswer === 'number'
       ? question.correctAnswer
@@ -42,33 +43,22 @@ function shuffleQuestions(questions: ExerciseQuestion[]): ExerciseQuestion[] {
       };
     }
 
-    const correctOption = originalOptions[originalCorrectAnswer];
-
-    // Shuffle options
-    const shuffledOptions = shuffleArray(originalOptions);
-
-    // Find the new index of the correct answer after shuffling
-    const newCorrectAnswer = shuffledOptions.findIndex(
-      (option) => {
-        const optionValue = option;
-        const correctValue = correctOption;
-        // Compare using string representation for reliability
-        return String(optionValue) === String(correctValue);
-      }
-    );
-
+    // Options can be formulas (React nodes), so follow the answer by position, not by text
     return {
       ...question,
-      options: shuffledOptions,
-      correctAnswer: newCorrectAnswer >= 0 ? newCorrectAnswer : 0,
+      options: order.map((index) => originalOptions[index]),
+      correctAnswer: order.indexOf(originalCorrectAnswer),
     };
   });
 }
 
 export function ExerciseBox({ questions }: ExerciseBoxProps) {
-  const [shuffledQuestions, setShuffledQuestions] = useState<ExerciseQuestion[]>(() =>
-    shuffleQuestions(questions)
-  );
+  const [shuffledQuestions, setShuffledQuestions] = useState<ExerciseQuestion[]>(questions);
+  // Shuffled once the page is in the browser: the server would draw another order
+  useEffect(() => {
+    setShuffledQuestions(shuffleQuestions(questions));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   // Store answers for each question: { questionIndex: selectedAnswer }
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -298,7 +288,7 @@ export function ExerciseBox({ questions }: ExerciseBoxProps) {
         </button>
 
         {/* Question Dots */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-2 min-w-0">
           {shuffledQuestions.map((_, index) => {
             const hasAnswer = answers[index] !== undefined;
             const isAnswered = answers[index] === shuffledQuestions[index].correctAnswer;

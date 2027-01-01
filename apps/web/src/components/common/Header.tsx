@@ -4,16 +4,16 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
     FileText, MessageSquare, Bot, Camera, Pencil, LogOut, BookMarked, MessageCircle,
-    UserIcon, EllipsisVertical, HelpCircle, Plus, PlusCircle, Moon, Sun
+    UserIcon, EllipsisVertical, HelpCircle, Plus, PlusCircle
 } from 'lucide-react';
 import { Menu as HeadlessMenu, Transition } from '@headlessui/react';
 import FeedbackModal from '../pages/feedbacks/FeedbackModal';
 import { useAuth } from '@hooks/useAuth';
-import { useTheme } from '@hooks/useTheme';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/configs/firebase';
 import { useEffect, useState, useRef } from 'react';
 import { Logo } from './Logo';
+import ThemePicker, { ThemeChoices } from './ThemePicker';
 
 const navLinks = [
     {
@@ -40,12 +40,6 @@ const navLinks = [
     //     style: "bg-transparent  hover:text-indigo-600 dark:hover:text-indigo-400  dark:hover:bg-indigo-900/30 hover:bg-indigo-50/90 "
     // },
     {
-        label: 'វីដេអូ',
-        href: '/videos',
-        icon: Camera,
-        style: "bg-transparent  hover:text-indigo-600 dark:hover:text-indigo-400  dark:hover:bg-indigo-900/30 hover:bg-indigo-50/90 "
-    },
-    {
         label: 'បន្ថែម',
         href: '/extra',
         icon: PlusCircle,
@@ -64,7 +58,6 @@ export default function Header() {
     const pathname = usePathname();
     const { user, loading } = useAuth();
 
-    const { isDark, toggleTheme } = useTheme();
     const [showFeedbackModal, setShowFeedbackModal] = useState(false);
     const [mounted, setMounted] = useState(false);
     const [isScrollingDown, setIsScrollingDown] = useState(false);
@@ -119,17 +112,17 @@ export default function Header() {
 
     return (
         <>
-            <div className={`bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 fixed top-0 left-0 right-0 z-50 w-full transition-transform duration-300 ${isScrollingDown ? 'md:translate-y-0 -translate-y-full' : 'translate-y-0'}`}>
+            <div className={`site-top border-b fixed top-0 left-0 right-0 z-50 w-full transition-transform duration-300 ${isScrollingDown ? 'md:translate-y-0 -translate-y-full' : 'translate-y-0'}`}>
                 <div className="max-w-full px-6 py-2 flex justify-between items-center">
                     {/* Logo */}
                     <Link href="/" className="text-decoration-none flex items-center gap-2">
-                        <Logo variant={isDark ? 'light' : 'default'}></Logo>
+                        <Logo />
                     </Link>
 
-                    {/* Mobile: menu only (theme toggle is inside dropdown below name/email) */}
+                    {/* Mobile: everything is in this menu */}
                     <div className="md:hidden flex items-center gap-1">
                         <HeadlessMenu as="div" className="relative">
-                            <HeadlessMenu.Button className="bg-none border-none focus:outline-none text-2xl text-zinc-900 dark:text-white cursor-pointer py-2 rounded-full transition-colors duration-200">
+                            <HeadlessMenu.Button className="bg-none border-none account-button focus:outline-none text-2xl text-zinc-900 dark:text-white cursor-pointer py-2 rounded-full transition-colors duration-200">
                                 <EllipsisVertical size={24} />
                             </HeadlessMenu.Button>
 
@@ -141,7 +134,7 @@ export default function Header() {
                                 leaveFrom="transform scale-100 opacity-100"
                                 leaveTo="transform scale-95 opacity-0"
                             >
-                                <HeadlessMenu.Items className="absolute -right-5 mt-3 w-50 bg-white dark:bg-zinc-900 rounded-3xl shadow-4xl border border-zinc-200 dark:border-zinc-800 z-50 focus:outline-none p-2">
+                                <HeadlessMenu.Items className="absolute -right-5 mt-3 w-64 max-h-[80vh] overflow-y-auto bg-white dark:bg-zinc-900 rounded-3xl shadow-4xl border border-zinc-200 dark:border-zinc-800 z-50 focus:outline-none p-2">
                                     <div className="space-y-1">
                                         {navLinks.map((link) => {
                                             const Icon = link.icon;
@@ -206,17 +199,6 @@ export default function Header() {
                                                             </div>
                                                         </div>
                                                     </Link>
-                                                    {/* Mobile: theme toggle below name and email */}
-                                                    <div className="px-2 pt-1 pb-2">
-                                                        <button
-                                                            type="button"
-                                                            onClick={toggleTheme}
-                                                            className="flex items-center justify-center w-9 h-9 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                                                            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                                                        >
-                                                            {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                                                        </button>
-                                                    </div>
                                                     <div className="space-y-1 mt-2">
                                                         <HeadlessMenu.Item>
                                                             {({ active }) => (
@@ -256,16 +238,6 @@ export default function Header() {
                                                 </>
                                             ) : pathname === "/auth" ? null : (
                                                 <div className="px-2 py-2 flex flex-col items-center gap-2">
-                                                    <div className='flex items-center justify-center'>
-                                                        <button
-                                                            type="button"
-                                                            onClick={toggleTheme}
-                                                            className="flex items-center justify-center w-9 h-9 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex-shrink-0"
-                                                            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                                                        >
-                                                            {isDark ? <Sun size={20} /> : <Moon size={20} />}
-                                                        </button>
-                                                    </div>
                                                     <Link
                                                         href="/auth"
                                                         className="flex-1 bg-indigo-600 dark:bg-indigo-600 text-white px-4 py-2.5 rounded-full font-semibold text-sm hover:bg-indigo-500 dark:hover:bg-indigo-500 transition-colors duration-300 border border-white/20 flex items-center justify-center gap-2"
@@ -277,13 +249,16 @@ export default function Header() {
                                             )}
                                         </div>
                                     )}
+                                    <div className="border-t border-gray-200 mt-1 pt-2">
+                                        <ThemeChoices />
+                                    </div>
                                 </HeadlessMenu.Items>
                             </Transition>
                         </HeadlessMenu>
                     </div>
 
                     {/* Desktop Navigation Menu */}
-                    <div className="hidden md:flex gap-1 items-center">
+                    <div className="site-nav hidden md:flex gap-1 items-center">
                         {navLinks.map((link) => {
                             const Icon = link.icon;
                             // Get the first segment after the domain (e.g., "forums" from "/forums" or "me" from "/me/forums")
@@ -295,6 +270,7 @@ export default function Header() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    aria-current={isActive ? 'page' : undefined}
                                     className={`flex items-center gap-2 no-underline font-semibold text-sm px-3 py-2.5 rounded-full transition-all duration-300 relative ${isPrimaryBtn ? 'text-indigo-600' : 'text-zinc-900 dark:text-white'} ${isActive ? 'text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/30 shadow-sm ' : link.style}`}
                                 >
                                     <Icon size={18} />
@@ -312,17 +288,7 @@ export default function Header() {
                         })}
 
                         {/* User Menu or Sign Up Button */}
-                        {pathname === "/auth" ? (
-                            // On /auth show only the theme button aligned right
-                            <button
-                                type="button"
-                                onClick={toggleTheme}
-                                className="ml-2 flex items-center justify-center w-9 h-9 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-indigo-900/30 transition-colors"
-                                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                            >
-                                {isDark ? <Sun size={18} /> : <Moon size={18} />}
-                            </button>
-                        ) : !mounted || loading ? (
+                        {pathname === "/auth" ? null : !mounted || loading ? (
                             <div className="ml-2" />
                         ) : user ? (
                             <HeadlessMenu as="div" className="relative ml-2">
@@ -352,7 +318,7 @@ export default function Header() {
                                     leaveTo="transform scale-95 opacity-0"
                                 >
                                     <HeadlessMenu.Items className="absolute  right-0 mt-3 focus:outline-none w-72 bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-zinc-200 dark:border-zinc-800 z-50 p-4">
-                                        {/* User Info Section: name/email (link) + theme toggle to the right */}
+                                        {/* User: name and email */}
                                         <div className="flex items-center justify-between gap-3">
                                             <Link href="/me" className="flex items-center gap-3 flex-1 min-w-0">
                                                 {user.profileImage ? (
@@ -378,18 +344,6 @@ export default function Header() {
                                                     </p>
                                                 </div>
                                             </Link>
-                                            <button
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.preventDefault();
-                                                    e.stopPropagation();
-                                                    toggleTheme();
-                                                }}
-                                                className="flex items-center justify-center w-9 h-9 rounded-full text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-indigo-900/30 transition-colors flex-shrink-0"
-                                                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                                            >
-                                                {isDark ? <Sun size={18} /> : <Moon size={18} />}
-                                            </button>
                                         </div>
 
                                         <div className='h-0.5  my-2'></div>
@@ -443,16 +397,9 @@ export default function Header() {
                                     <UserIcon size={16} />
                                     ចុះឈ្មោះ
                                 </Link>
-                                <button
-                                    type="button"
-                                    onClick={toggleTheme}
-                                    className="flex items-center justify-center w-9 h-9 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-indigo-900/30 transition-colors"
-                                    aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                                >
-                                    {isDark ? <Sun size={18} /> : <Moon size={18} />}
-                                </button>
                             </div>
                         )}
+                        <ThemePicker />
                     </div>
                 </div>
             </div>
